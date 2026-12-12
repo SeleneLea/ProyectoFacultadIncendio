@@ -21,6 +21,8 @@ namespace Proyecto.Misiones
         public int Guiadas { get; private set; }
         public int Evacuadas { get; private set; }
         public int TotalPersonas { get; private set; }
+        public int Puntos { get; private set; }             // [REQ 3] por funcionarios salvados
+        public int PuntosPosibles { get; private set; }
         public bool AlarmaActivada => alarma != null && alarma.ActivadaPorElJugador;
         public bool EnEncuentro { get; private set; }
         public bool Exito { get; private set; }
@@ -78,12 +80,14 @@ namespace Proyecto.Misiones
 
         void Contar()
         {
-            Rescatadas = Guiadas = Evacuadas = 0;
+            Rescatadas = Guiadas = Evacuadas = Puntos = PuntosPosibles = 0;
             TotalHeridas = personas.Heridas.Count;
             TotalPersonas = personas.Todas.Count;
             foreach (var p in personas.Todas)
             {
+                PuntosPosibles += p.puntos;
                 if (!p.Fuera) continue;
+                Puntos += p.puntos;
                 Evacuadas++;
                 if (p.conducta == Conducta.Herida) Rescatadas++;
                 if (p.conducta == Conducta.Desorientada) Guiadas++;

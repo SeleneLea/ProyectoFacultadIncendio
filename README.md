@@ -80,6 +80,9 @@ Todas las rutas son relativas a `Assets/_Proyecto/`. En el código, buscar la et
 | Personas atrapadas / heridas | `GestorPersonas.cs` → campo `heridas` |
 | Desmayo sin atravesar muebles | `Persona.cs` → `Desmayarse()`; `GestorPersonas.cs` → `LugarParaCaer()` |
 | Apuntar para rescatar | `05_Personajes/Jugador/Scripts/ControladorJugador.cs` → `PersonaApuntada()` |
+| Funcionarios encerrados (Decano 50, directores 20, administrativos 10) | `GestorPersonas.cs` → campo `funcionarios` |
+| Puertas de las oficinas cerradas al iniciar | `02_Edificio/Scripts/Puerta.cs` → `DeOficinas()` |
+| Puntos por salvarlos | `GestorMisiones.cs` → `Contar()` |
 | Seguir al jugador con E | `Persona.cs` → `Interactuar()`; interfaz `01_Compartido/Scripts/IInteractuable.cs` |
 | Misión extra: pulsador de alarma | `03_Emergencia/Alarma/Scripts/SistemaAlarma.cs` |
 | Cronómetro, éxito y fracaso | `06_Misiones/Scripts/GestorMisiones.cs` |

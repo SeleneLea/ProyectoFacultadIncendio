@@ -27,6 +27,24 @@ namespace Proyecto.Personajes
             new Vector3(-2.4f, 14.4f, 5f),      // Laboratorio 236-48 (piso 4)
         };
 
+        [System.Serializable]
+        public struct Funcionario
+        {
+            public string cargo;
+            public int puntos;
+            public Vector3 posicion;
+        }
+
+        [Header("[REQ 3] Funcionarios encerrados en las oficinas del piso 3 (puntos por salvarlos)")]
+        [SerializeField] Funcionario[] funcionarios =
+        {
+            new Funcionario { cargo = "Decano Miguel Peinado", puntos = 50, posicion = new Vector3(-35.4f, 10.8f, 0.1f) },  // cuarto del fondo, al centro
+            new Funcionario { cargo = "Director de carrera", puntos = 20, posicion = new Vector3(-35.2f, 10.8f, -4.4f) },
+            new Funcionario { cargo = "Director de carrera", puntos = 20, posicion = new Vector3(-35.2f, 10.8f, 4.4f) },
+            new Funcionario { cargo = "Administrativo", puntos = 10, posicion = new Vector3(-29.8f, 10.8f, -5.2f) },
+            new Funcionario { cargo = "Administrativo", puntos = 10, posicion = new Vector3(-29.8f, 10.8f, 5.2f) },
+        };
+
         [Header("Materiales")]
         public Material piel;
         public Material pantalon;
@@ -84,6 +102,17 @@ namespace Proyecto.Personajes
                 var herida = CrearPersona("Herida_" + Heridas.Count, p, new[] { p }, Conducta.Herida, controlador);
                 Heridas.Add(herida);
                 Todas.Add(herida);
+            }
+            // [REQ 3] Esperan en su oficina hasta que el jugador abre la puerta y los guía (tecla E)
+            for (int i = 0; i < funcionarios.Length; i++)
+            {
+                var f = funcionarios[i];
+                MallaNavegacion.Buscar(f.posicion, out var p, 1.5f);
+                var persona = CrearPersona("Funcionario_" + i, p, new[] { p }, Conducta.Funcionario, controlador);
+                persona.cargo = f.cargo;
+                persona.puntos = f.puntos;
+                persona.transform.Find("Letrero").GetComponent<TMPro.TextMeshPro>().text = $"{f.cargo}\n{f.puntos} puntos";
+                Todas.Add(persona);
             }
         }
 

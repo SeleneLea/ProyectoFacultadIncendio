@@ -41,7 +41,7 @@ namespace Proyecto.Interfaz
             HUD.Texto(raiz, "Detalle", new Vector2(0.15f, 0.3f), new Vector2(0.85f, 0.72f), 36, TextAlignmentOptions.Center).text =
                 $"{gestor.Motivo}\n" + Victimas(gestor) + AvisoEdificio() + $"\nTiempo de evacuación: {HUD.Reloj(gestor.TiempoFinal)}\n" +
                 $"Heridos salvados: {gestor.Rescatadas}/{gestor.TotalHeridas} · Desorientados guiados: {gestor.Guiadas}\n" +
-                $"Personas evacuadas: {gestor.Evacuadas}/{gestor.TotalPersonas}\n" +
+                $"Personas evacuadas: {gestor.Evacuadas}/{gestor.TotalPersonas} · Puntos: {gestor.Puntos}/{gestor.PuntosPosibles}\n" +
                 $"Misiones cumplidas: {cumplidas}/4 · Fuegos apagados: {PropagacionFuego.Apagados}";
 
             if (FindAnyObjectByType<EventSystem>() == null)

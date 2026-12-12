@@ -7,7 +7,7 @@ using UnityEngine.AI;
 
 namespace Proyecto.Personajes
 {
-    public enum Conducta { Normal, Apurada, Lenta, Desorientada, Herida }
+    public enum Conducta { Normal, Apurada, Lenta, Desorientada, Herida, Funcionario }
 
     /// <summary>
     /// [REQ 2] Una persona: antes de la alarma camina entre pasillo y aulas de su piso; con la alarma evacúa
@@ -19,7 +19,9 @@ namespace Proyecto.Personajes
         public bool Siguiendo { get; private set; }
         public bool Fuera { get; private set; }          // ya salió del edificio
         public bool Desmayada { get; private set; }
-        public bool NecesitaAyuda => conducta == Conducta.Desorientada || conducta == Conducta.Herida;
+        public bool NecesitaAyuda => conducta == Conducta.Desorientada || conducta == Conducta.Herida || conducta == Conducta.Funcionario;
+        [HideInInspector] public string cargo;            // [REQ 3] solo funcionarios: quién es
+        [HideInInspector] public int puntos;              // [REQ 3] lo que vale salvarlo
 
         GestorPersonas gestor;
         NavMeshAgent agente;
@@ -34,7 +36,8 @@ namespace Proyecto.Personajes
         public string Indicacion => Fuera ? "Ya está a salvo" : !NecesitaAyuda ? (Simulacro.Fase == FaseSimulacro.Emergencia ? "Está evacuando" : "Está en clase") :
             Simulacro.Fase != FaseSimulacro.Emergencia ? "Está en clase" :
             conducta == Conducta.Herida && !Desmayada && !Siguiendo ? "Se siente mareada..." :
-            Siguiendo ? "Te está siguiendo" : conducta == Conducta.Herida ? "E: ayudar a la persona herida" : "E: guiar a la persona desorientada";
+            Siguiendo ? "Te está siguiendo" : conducta == Conducta.Funcionario ? $"E: rescatar ({cargo}, {puntos} puntos)" :
+            conducta == Conducta.Herida ? "E: ayudar a la persona herida" : "E: guiar a la persona desorientada";
 
         public void Iniciar(GestorPersonas g, NavMeshAgent a, Transform visual, Vector3[] puntosPiso, TMPro.TextMeshPro letrero)
         {
@@ -67,7 +70,7 @@ namespace Proyecto.Personajes
                 if (agente.isOnNavMesh) agente.ResetPath();
                 // [REQ 3] Nadie está desmayado antes del incendio: el humo los tumba unos segundos después
                 if (conducta == Conducta.Herida) StartCoroutine(Desmayarse(Random.Range(2f, 5f)));
-                else aviso.text = "¿?";
+                else if (conducta == Conducta.Desorientada) aviso.text = "¿?";
                 return;
             }
             reaccion = Time.time + Random.Range(0.3f, conducta == Conducta.Lenta ? 6f : 3f);

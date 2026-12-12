@@ -30,10 +30,20 @@ namespace Proyecto.Edificio
                 foreach (Transform h in t)
                     if (h.name.StartsWith("Hoja") && Quaternion.Angle(h.localRotation, Quaternion.identity) > 45f)
                     {
-                        t.gameObject.AddComponent<Puerta>();
+                        var puerta = t.gameObject.AddComponent<Puerta>();
+                        if (DeOficinas(t.position)) puerta.CerrarDeInicio();
                         break;
                     }
             }
+        }
+
+        // [REQ 3] Área administrativa del piso 3 (oeste): sus puertas empiezan cerradas y el jugador debe abrirlas
+        static bool DeOficinas(Vector3 p) => Mathf.Abs(p.y - 10.8f) < 0.5f && p.x > -38f && p.x < -27f;
+
+        void CerrarDeInicio()
+        {
+            Cerrada = true;
+            foreach (var h in hojas) h.localRotation = Quaternion.identity;
         }
 
         public static Puerta Buscar(string nombre) => Todas.Find(p => p.name == nombre);

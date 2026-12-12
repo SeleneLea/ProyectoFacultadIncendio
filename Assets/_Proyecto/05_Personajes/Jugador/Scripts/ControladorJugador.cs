@@ -119,7 +119,7 @@ namespace Proyecto.Personajes.Jugador
         {
             float x = Screen.width / 2f, y = Screen.height / 2f;
             GUI.Box(new Rect(x - 3f, y - 3f, 6f, 6f), GUIContent.none);
-            if (mirando != null) GUI.Box(new Rect(x - 130f, y + 30f, 260f, 26f), mirando.Indicacion);
+            if (mirando != null) GUI.Box(new Rect(x - 230f, y + 30f, 460f, 26f), mirando.Indicacion);
         }
 
         static float Eje(bool positivo, bool negativo) => (positivo ? 1f : 0f) - (negativo ? 1f : 0f);
