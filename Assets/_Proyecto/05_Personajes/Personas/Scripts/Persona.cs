@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using Proyecto.Compartido;
 using Proyecto.Edificio;
 using UnityEngine;
@@ -75,7 +76,9 @@ namespace Proyecto.Personajes
 
         void Update()
         {
-            if (agente == null || !agente.enabled || !agente.isOnNavMesh) return;
+            if (agente == null) return;
+            if (Siguiendo && !Fuera && UsarAscensor()) return;
+            if (!agente.enabled || !agente.isOnNavMesh) return;
             ApartarseDelJugador();
             AbrirPuertas();
 
@@ -142,6 +145,64 @@ namespace Proyecto.Personajes
             // Un poco hacia un lado, para no quedar trabados frente a frente
             agente.Move((dir + Vector3.Cross(Vector3.up, dir) * 0.4f) * Mathf.Min(falta, 3f * Time.deltaTime));
         }
+
+        Ascensor cabina;                                  // ascensor que está usando
+        readonly List<Vector3> pasos = new List<Vector3>();   // tramo que recorre sin NavMesh (puerta del ascensor)
+
+        /// <summary>
+        /// La NavMesh no entra a la cabina (las puertas están cerradas al construirla), así que quien sigue al
+        /// jugador entra y sale del ascensor caminando en línea recta por la puerta.
+        /// </summary>
+        bool UsarAscensor()
+        {
+            var j = gestor.Jugador.position;
+            if (cabina == null)
+            {
+                Ascensor a = null;
+                foreach (var o in Ascensor.Todos) if (o.Contiene(j)) a = o;
+                if (a == null || !a.Abierto || !agente.enabled || !agente.isOnNavMesh) return false;
+                var frente = a.PosicionPuerta + Vector3.forward * 0.7f;
+                var d = frente - transform.position;
+                if (Mathf.Abs(d.y) > 1f || d.magnitude > 8f) return false;
+                a.Retener();
+                if (new Vector2(d.x, d.z).magnitude > 1.3f) { agente.SetDestination(frente); return true; }
+                cabina = a;
+                agente.enabled = false;
+                pasos.Clear();
+                pasos.Add(frente);
+                pasos.Add(a.PosicionPuerta);
+                // Se acomoda al costado contrario al jugador
+                float lado = j.x > a.Centro.x ? -0.45f : 0.45f;
+                pasos.Add(new Vector3(a.Centro.x + lado, a.Centro.y, a.Centro.z - 0.4f));
+            }
+            else if (pasos.Count == 0 && !cabina.Contiene(j) && cabina.Abierto)
+            {
+                // El jugador bajó: salir detrás de él
+                pasos.Add(cabina.PosicionPuerta);
+                pasos.Add(cabina.PosicionPuerta + Vector3.forward * 0.9f);
+                saliendo = true;
+            }
+
+            if (pasos.Count == 0) return true;            // viaja dentro de la cabina
+            cabina.Retener();
+            var meta = pasos[0];
+            var rumbo = meta - transform.position;
+            rumbo.y = 0f;
+            if (rumbo.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(rumbo);
+            transform.position = Vector3.MoveTowards(transform.position, meta, Mathf.Max(agente.speed, 2.5f) * Time.deltaTime);
+            if ((transform.position - meta).sqrMagnitude > 0.01f) return true;
+            pasos.RemoveAt(0);
+            if (pasos.Count == 0 && saliendo)
+            {
+                saliendo = false;
+                cabina = null;
+                agente.enabled = true;
+                agente.Warp(transform.position);
+            }
+            return true;
+        }
+
+        bool saliendo;
 
         /// <summary>[REQ 3] Si el jugador corre, la persona guiada también corre hasta llegar.</summary>
         void AjustarPaso()

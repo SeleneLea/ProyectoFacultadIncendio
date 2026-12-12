@@ -17,6 +17,9 @@ namespace Proyecto.Edificio
         public float segundosPorPiso = 1.5f;
         public float segundosPuertaAbierta = 6f;
 
+        public static readonly List<Ascensor> Todos = new List<Ascensor>();
+        float retenidaHasta;       // alguien está entrando o saliendo: no cerrar
+
         public int PisoActual { get; private set; }
         public bool Sobrecargado { get; private set; }
         public bool FueraDeServicio { get; private set; }
@@ -31,6 +34,21 @@ namespace Proyecto.Edificio
         bool quiereAbierta;
 
         void Start() => Preparar();
+        void OnEnable() => Todos.Add(this);
+        void OnDisable() => Todos.Remove(this);
+
+        /// <summary>Si un punto (a la altura de los pies) está dentro de la cabina del piso actual.</summary>
+        public bool Contiene(Vector3 pies)
+        {
+            var l = Quaternion.Inverse(transform.rotation) * (pies - Centro);
+            return Mathf.Abs(l.x) < interior.x / 2f && Mathf.Abs(l.z) < interior.z / 2f && l.y > -0.5f && l.y < interior.y;
+        }
+
+        /// <summary>Centro del suelo de la cabina en el piso actual.</summary>
+        public Vector3 Centro => transform.position + Vector3.up * (PisoActual * alturaPiso);
+        public bool Abierto => estado != Estado.Viajando && apertura >= 0.8f;
+        public Vector3 PosicionPuerta => puertas.TryGetValue(PisoActual, out var p) ? p.transform.position : Centro;
+        public void Retener() => retenidaHasta = Time.time + 0.5f;
 
         public void Preparar()
         {
@@ -96,7 +114,7 @@ namespace Proyecto.Edificio
             {
                 case Estado.Quieto:
                     if (FueraDeServicio && pedidos.Count == 0) { quiereAbierta = personas > 0; break; }
-                    if (pedidos.Count > 0)
+                    if (pedidos.Count > 0 && Time.time >= retenidaHasta)
                     {
                         if (sobrecarga)
                         {
@@ -119,7 +137,7 @@ namespace Proyecto.Edificio
                     break;
 
                 case Estado.Cerrando:
-                    if (sobrecarga || HayAlguienEnLaPuerta())
+                    if (sobrecarga || HayAlguienEnLaPuerta() || Time.time < retenidaHasta)
                     {
                         if (sobrecarga) pedidos.Clear();
                         estado = Estado.Quieto;
