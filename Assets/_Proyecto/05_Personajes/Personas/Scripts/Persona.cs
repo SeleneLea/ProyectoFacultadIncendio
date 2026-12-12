@@ -80,6 +80,7 @@ namespace Proyecto.Personajes
             if (Siguiendo && !Fuera && UsarAscensor()) return;
             if (!agente.enabled || !agente.isOnNavMesh) return;
             ApartarseDelJugador();
+            SepararseDeOtros();
             AbrirPuertas();
 
             // Animación simple de caminata
@@ -146,7 +147,32 @@ namespace Proyecto.Personajes
             agente.Move((dir + Vector3.Cross(Vector3.up, dir) * 0.4f) * Mathf.Min(falta, 3f * Time.deltaTime));
         }
 
+        /// <summary>Quienes siguen al jugador no se enciman entre ellos, ni dentro ni fuera del ascensor.</summary>
+        void SepararseDeOtros()
+        {
+            if (!guiada) return;
+            foreach (var o in gestor.Todas)
+            {
+                if (o == this || !o.guiada) continue;
+                var d = transform.position - o.transform.position;
+                if (Mathf.Abs(d.y) > 1f) continue;
+                d.y = 0f;
+                float falta = 0.65f - d.magnitude;
+                if (falta <= 0f) continue;
+                // Si están exactamente encima, cada uno sale hacia un lado distinto
+                var dir = d.sqrMagnitude > 0.0004f ? d.normalized : (gestor.Todas.IndexOf(this) > gestor.Todas.IndexOf(o) ? Vector3.right : Vector3.left);
+                agente.Move(dir * falta * 0.5f);
+            }
+        }
+
+        // Dentro del ascensor se mueve sin NavMesh: su cuerpo no debe empujar al jugador contra las paredes
+        void ChocarConJugador(bool si) =>
+            Physics.IgnoreCollision(GetComponent<CapsuleCollider>(), gestor.Jugador.GetComponent<CharacterController>(), !si);
+
         Ascensor cabina;                                  // ascensor que está usando
+        int lugar;                                        // su sitio dentro de la cabina
+        // Sitios respecto al centro: dos al fondo y uno adelante, separados entre sí
+        static readonly Vector3[] sitios = { new Vector3(-0.55f, 0f, -0.8f), new Vector3(0.55f, 0f, -0.8f), new Vector3(-0.55f, 0f, 0.1f) };
         readonly List<Vector3> pasos = new List<Vector3>();   // tramo que recorre sin NavMesh (puerta del ascensor)
 
         /// <summary>
@@ -164,22 +190,42 @@ namespace Proyecto.Personajes
                 var frente = a.PosicionPuerta + Vector3.forward * 0.7f;
                 var d = frente - transform.position;
                 if (Mathf.Abs(d.y) > 1f || d.magnitude > 8f) return false;
+
+                // Sitio libre más alejado del jugador
+                int libre = -1;
+                for (int i = 0; i < sitios.Length; i++)
+                    if (a.Lugares[i] == null && (libre < 0 || (a.Centro + sitios[i] - j).sqrMagnitude > (a.Centro + sitios[libre] - j).sqrMagnitude)) libre = i;
+                if (libre < 0)                            // cabina llena: espera afuera sin tapar la puerta
+                {
+                    agente.SetDestination(frente + new Vector3(1.4f, 0f, 0.8f));
+                    return true;
+                }
                 a.Retener();
-                if (new Vector2(d.x, d.z).magnitude > 1.3f) { agente.SetDestination(frente); return true; }
+                // Mientras otro cruza la puerta espera a un costado; la NavMesh los mantiene separados
+                if (a.EnPuerta != null || new Vector2(d.x, d.z).magnitude > 1.3f)
+                {
+                    agente.SetDestination(a.EnPuerta != null ? frente + Vector3.forward * 0.6f : frente);
+                    return true;
+                }
                 cabina = a;
+                lugar = libre;
+                a.Lugares[libre] = this;
+                a.EnPuerta = this;
                 agente.enabled = false;
+                ChocarConJugador(false);
                 pasos.Clear();
                 pasos.Add(frente);
                 pasos.Add(a.PosicionPuerta);
-                // Se acomoda al costado contrario al jugador
-                float lado = j.x > a.Centro.x ? -0.45f : 0.45f;
-                pasos.Add(new Vector3(a.Centro.x + lado, a.Centro.y, a.Centro.z - 0.4f));
+                pasos.Add(a.Centro + sitios[libre]);
             }
             else if (pasos.Count == 0 && !cabina.Contiene(j) && cabina.Abierto)
             {
-                // El jugador bajó: salir detrás de él
+                cabina.Retener();
+                if (cabina.EnPuerta != null) return true; // salen de a uno
+                // El jugador bajó: salir detrás de él, cada uno hacia su lado
+                cabina.EnPuerta = this;
                 pasos.Add(cabina.PosicionPuerta);
-                pasos.Add(cabina.PosicionPuerta + Vector3.forward * 0.9f);
+                pasos.Add(cabina.PosicionPuerta + new Vector3((lugar - 1) * 0.7f, 0f, 0.9f + lugar * 0.25f));
                 saliendo = true;
             }
 
@@ -192,12 +238,15 @@ namespace Proyecto.Personajes
             transform.position = Vector3.MoveTowards(transform.position, meta, Mathf.Max(agente.speed, 2.5f) * Time.deltaTime);
             if ((transform.position - meta).sqrMagnitude > 0.01f) return true;
             pasos.RemoveAt(0);
+            if (pasos.Count == 0 && cabina.EnPuerta == (object)this) cabina.EnPuerta = null;
             if (pasos.Count == 0 && saliendo)
             {
                 saliendo = false;
+                cabina.Lugares[lugar] = null;
                 cabina = null;
                 agente.enabled = true;
                 agente.Warp(transform.position);
+                ChocarConJugador(true);
             }
             return true;
         }

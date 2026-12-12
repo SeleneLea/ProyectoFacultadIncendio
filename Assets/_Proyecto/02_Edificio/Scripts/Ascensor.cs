@@ -20,6 +20,11 @@ namespace Proyecto.Edificio
         public static readonly List<Ascensor> Todos = new List<Ascensor>();
         float retenidaHasta;       // alguien está entrando o saliendo: no cerrar
 
+        /// <summary>Lugares para quienes siguen al jugador (con él suman la capacidad).</summary>
+        public readonly object[] Lugares = new object[3];
+        /// <summary>Quién está cruzando la puerta: pasan de a uno para no atravesarse.</summary>
+        public object EnPuerta;
+
         public int PisoActual { get; private set; }
         public bool Sobrecargado { get; private set; }
         public bool FueraDeServicio { get; private set; }
