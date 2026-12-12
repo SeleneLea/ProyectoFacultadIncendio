@@ -64,6 +64,7 @@ namespace Proyecto.Compartido.EditorTools
                 var e = go.AddComponent<GestorExtintores>(); e.rojo = rojo; e.negro = negro; e.chorro = humo;
                 var b = go.AddComponent<RutaBloqueada>(); b.escombro = escombro; b.humo = humo; b.fuego = fuego;
                 var av = go.AddComponent<AveriaAscensor>(); av.fuego = fuego; av.humo = humo;
+                var total = go.AddComponent<IncendioTotal>(); total.fuego = fuego; total.humo = humo;
             });
             Escena("05_Personajes/Escenas/Personajes", "Personas", go =>
             {

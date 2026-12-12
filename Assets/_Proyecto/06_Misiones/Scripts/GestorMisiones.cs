@@ -12,7 +12,7 @@ namespace Proyecto.Misiones
     /// </summary>
     public class GestorMisiones : MonoBehaviour
     {
-        [SerializeField] float tiempoLimite = 300f;       // el humo invade todo
+        [SerializeField] float tiempoLimite = 360f;       // a los 6 minutos el edificio está en llamas
         [SerializeField] Vector3 puntoEncuentro = new Vector3(-26.7f, 0f, -21.3f);
         [SerializeField] float radioEncuentro = 6f;
 
@@ -26,6 +26,8 @@ namespace Proyecto.Misiones
         public bool Exito { get; private set; }
         public string Motivo { get; private set; }
         public float TiempoFinal { get; private set; }
+        /// <summary>Personas que quedaron dentro cuando el edificio se quemó o el jugador cayó (-1: no aplica).</summary>
+        public int Victimas { get; private set; } = -1;
         public float Restante => Mathf.Max(0f, tiempoLimite - Simulacro.TiempoEmergencia);
 
         GestorPersonas personas;
@@ -43,7 +45,12 @@ namespace Proyecto.Misiones
         {
             if (salud == null || Simulacro.Fase == FaseSimulacro.Terminado) return;
             Contar();
-            if (salud.Vida <= 0f) { Finalizar(false, "Te desmayaste por el fuego, el humo o las heridas."); return; }
+            if (salud.Vida <= 0f)
+            {
+                Victimas = 1;
+                Finalizar(false, "Te desmayaste por el fuego, el humo o las heridas.");
+                return;
+            }
             if (Simulacro.Fase != FaseSimulacro.Emergencia) return;
 
             var d = salud.transform.position - puntoEncuentro;
@@ -52,7 +59,16 @@ namespace Proyecto.Misiones
             if (EnEncuentro && todas) Finalizar(true, "Evacuaste y rescataste a todas las personas heridas.");
             else if (EnEncuentro && Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
                 Finalizar(false, $"Terminaste con {TotalHeridas - Rescatadas} persona(s) herida(s) sin rescatar.");
-            else if (Simulacro.TiempoEmergencia >= tiempoLimite) Finalizar(false, "Se acabó el tiempo: el humo invadió el edificio.");
+            else if (Simulacro.TiempoEmergencia >= tiempoLimite) TiempoAgotado();
+        }
+
+        void TiempoAgotado()
+        {
+            var j = salud.transform.position;
+            bool jugadorFuera = j.y < 1f && (j.x < -39f || j.z < -9.5f);
+            Victimas = TotalPersonas - Evacuadas + (jugadorFuera ? 0 : 1);
+            Finalizar(false, Victimas > 0 ? "El incendio consumió todo el edificio."
+                : "El edificio se quemó, pero no quedó nadie dentro.");
         }
 
         void Contar()

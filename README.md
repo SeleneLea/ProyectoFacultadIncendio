@@ -36,7 +36,10 @@ El daño por humo se recupera al respirar aire limpio. Las quemaduras y los golp
 barra de vida. A los 3 minutos de la alarma el fuego deja el ascensor fuera de servicio.
 
 **Éxito:** llegar al punto de encuentro con los 3 heridos fuera. **Fracaso:** quedarse sin vida,
-pasar 300 s desde la alarma, o terminar (F) sin todos los heridos.
+pasar 6 minutos desde la alarma, o terminar (F) sin todos los heridos.
+
+A los 5 minutos el incendio se descontrola y a los 6 todo el edificio está en llamas
+(`04_Incendio/Fuego/Scripts/IncendioTotal.cs`). La pantalla final cuenta como víctimas a quienes quedaron dentro.
 
 ## Salidas
 

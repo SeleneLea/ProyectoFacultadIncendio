@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 34314983}
   - component: {fileID: 34314982}
   - component: {fileID: 34314981}
+  - component: {fileID: 34314987}
   m_Layer: 0
   m_Name: Incendio
   m_TagString: Untagged
@@ -312,6 +313,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &34314987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34314980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5da76e4f91437c541b7da4e716b40cdf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Proyecto.Incendio.IncendioTotal
+  segundosInicio: 300
+  segundosTotal: 358
+  aceleracion: 6
+  pasoX: 7
+  origen: {x: 9.2, y: 14.4, z: -5}
+  fuego: {fileID: 2100000, guid: 6831b8a2de2cb0943bb94285efb9da1f, type: 2}
+  humo: {fileID: 2100000, guid: 307a21c27e928c848910d8dd5ef476f0, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

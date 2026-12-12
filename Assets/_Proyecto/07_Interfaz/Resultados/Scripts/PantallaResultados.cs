@@ -38,7 +38,7 @@ namespace Proyecto.Interfaz
 
             int cumplidas = (gestor.AlarmaActivada ? 1 : 0) + (gestor.Rescatadas >= gestor.TotalHeridas ? 1 : 0) + (gestor.EnEncuentro ? 1 : 0);
             HUD.Texto(raiz, "Detalle", new Vector2(0.15f, 0.3f), new Vector2(0.85f, 0.72f), 36, TextAlignmentOptions.Center).text =
-                $"{gestor.Motivo}\n\nTiempo de evacuación: {HUD.Reloj(gestor.TiempoFinal)}\n" +
+                $"{gestor.Motivo}\n" + Victimas(gestor) + $"\nTiempo de evacuación: {HUD.Reloj(gestor.TiempoFinal)}\n" +
                 $"Heridos salvados: {gestor.Rescatadas}/{gestor.TotalHeridas} · Desorientados guiados: {gestor.Guiadas}\n" +
                 $"Personas evacuadas: {gestor.Evacuadas}/{gestor.TotalPersonas}\n" +
                 $"Misiones cumplidas: {cumplidas}/3 · Fuegos apagados: {PropagacionFuego.Apagados}";
@@ -50,6 +50,9 @@ namespace Proyecto.Interfaz
             boton.gameObject.AddComponent<Button>().onClick.AddListener(CargadorEscenas.Reiniciar);
             HUD.Texto(boton.rectTransform, "Texto", Vector2.zero, Vector2.one, 36, TextAlignmentOptions.Center).text = "Reiniciar (R)";
         }
+
+        static string Victimas(GestorMisiones g) => g.Victimas < 0 ? ""
+            : $"<size=130%><color=#FF5548>Víctimas mortales: {g.Victimas}</color></size>\n";
 
         void Update()
         {

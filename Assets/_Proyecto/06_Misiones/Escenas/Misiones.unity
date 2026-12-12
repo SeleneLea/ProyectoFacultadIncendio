@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b2fe510301544541a4ec1b166c9bf90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Proyecto.Misiones.GestorMisiones
-  tiempoLimite: 300
+  tiempoLimite: 360
   puntoEncuentro: {x: -26.7, y: 0, z: -21.3}
   radioEncuentro: 6
 --- !u!4 &34314982

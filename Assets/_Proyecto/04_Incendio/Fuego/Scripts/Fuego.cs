@@ -20,17 +20,23 @@ namespace Proyecto.Incendio
         SphereCollider zona;
         SaludJugador salud;
 
-        public void Iniciar(bool grande, float velocidadCrecimiento, Material matFuego, Material matHumo, SaludJugador s, float tamMaximo = 2.2f)
+        public void Iniciar(bool grande, float velocidadCrecimiento, Material matFuego, Material matHumo, SaludJugador s, float tamMaximo = 2.2f, bool ligero = false, bool conLuz = true)
         {
             salud = s;
             Tam = grande ? TamGrande + 0.2f : 0.6f;
             maximo = tamMaximo;
             crecimiento = velocidadCrecimiento;
-            llamas = Utiles.Particulas(transform, "Llamas", matFuego, new Color(1f, 0.32f, 0.02f), 0.75f, 1.5f, 0.55f, 55f, 60);
+            llamas = Utiles.Particulas(transform, "Llamas", matFuego, new Color(1f, 0.32f, 0.02f), 0.75f, 1.5f, 0.55f, ligero ? 14f : 55f, ligero ? 18 : 60);
+            // Los focos "ligeros" del incendio total no llevan núcleo ni humo propio, para no bajar los FPS
+            if (!ligero)
+            {
             var centro = Utiles.Particulas(llamas.transform, "Nucleo", matFuego, new Color(1f, 0.85f, 0.15f), 0.5f, 1.1f, 0.3f, 35f, 30);
             centro.transform.localRotation = Quaternion.identity;
             var modo = centro.main; modo.scalingMode = ParticleSystemScalingMode.Hierarchy;
             humo = Utiles.Particulas(transform, "HumoFuego", matHumo, new Color(0.18f, 0.18f, 0.18f, 0.5f), 2.5f, 0.7f, 1.1f, 5f, 16);
+            }
+            if (conLuz)
+            {
             var go = new GameObject("Resplandor");
             go.transform.SetParent(transform, false);
             go.transform.localPosition = Vector3.up * 0.8f;
@@ -39,6 +45,7 @@ namespace Proyecto.Incendio
             luz.color = new Color(1f, 0.5f, 0.15f);
             luz.range = 6f;
             luz.shadows = LightShadows.None;
+            }
             // Trigger: el raycast del extintor lo detecta, pero no bloquea el paso
             zona = gameObject.AddComponent<SphereCollider>();
             zona.isTrigger = true;
@@ -68,7 +75,7 @@ namespace Proyecto.Incendio
                 Tam = Mathf.Min(maximo, Tam + crecimiento * Time.deltaTime);
                 Aplicar();
             }
-            luz.intensity = 0.8f + Mathf.PerlinNoise(Time.time * 8f, transform.position.x) * 1.2f;
+            if (luz != null) luz.intensity = 0.8f + Mathf.PerlinNoise(Time.time * 8f, transform.position.x) * 1.2f;
 
             var d = salud.transform.position - transform.position;
             if (Mathf.Abs(d.y) < 1.8f && new Vector2(d.x, d.z).magnitude < 0.45f * Tam + 0.2f)
@@ -77,9 +84,13 @@ namespace Proyecto.Incendio
 
         void Aplicar()
         {
-            llamas.transform.localScale = humo.transform.localScale = Vector3.one * Tam;
+            llamas.transform.localScale = Vector3.one * Tam;
             var m = llamas.main; m.scalingMode = ParticleSystemScalingMode.Hierarchy;
-            var h = humo.main; h.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            if (humo != null)
+            {
+                humo.transform.localScale = Vector3.one * Tam;
+                var h = humo.main; h.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            }
             zona.radius = 0.4f * Tam;
             zona.center = Vector3.up * 0.4f * Tam;
         }
