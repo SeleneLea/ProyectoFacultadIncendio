@@ -14,8 +14,8 @@ namespace Proyecto.Emergencia
         [SerializeField] Vector3[] pulsadores =
         {
             new Vector3(-3f, 8.5f, 1.34f),     // piso 2, cerca del inicio
-            new Vector3(-9f, 4.9f, 1.34f),     // piso 1
-            new Vector3(-9f, 15.7f, 1.34f),    // piso 4
+            new Vector3(-6f, 4.9f, 1.34f),     // piso 1
+            new Vector3(-6f, 15.7f, 1.34f),    // piso 4
         };
         public Material rojo;
 

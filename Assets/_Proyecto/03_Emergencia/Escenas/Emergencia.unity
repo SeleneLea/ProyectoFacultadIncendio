@@ -222,8 +222,8 @@ MonoBehaviour:
   alarmaAutomatica: 90
   pulsadores:
   - {x: -3, y: 8.5, z: 1.34}
-  - {x: -9, y: 4.9, z: 1.34}
-  - {x: -9, y: 15.7, z: 1.34}
+  - {x: -6, y: 4.9, z: 1.34}
+  - {x: -6, y: 15.7, z: 1.34}
   rojo: {fileID: 2100000, guid: c9fad8b0894899b408f5ce6e144ae8cc, type: 2}
 --- !u!4 &795925269
 Transform:
