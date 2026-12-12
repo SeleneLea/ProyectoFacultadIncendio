@@ -12,8 +12,8 @@ namespace Proyecto.Incendio
     /// </summary>
     public class GestorHumo : MonoBehaviour
     {
-        [SerializeField] float danoDePie = 1.2f;          // vida por segundo con humo al máximo
-        [SerializeField] float danoAgachado = 0.25f;
+        [SerializeField] float danoDePie = 4f;            // vida por segundo con humo al máximo
+        [SerializeField] float danoAgachado = 1f;
         [SerializeField] float humoDeFocoEnPasillo = 0.45f;   // densidad que alcanza el pasillo por su propio fuego
         [SerializeField] float humoDeAulasAbiertas = 0.55f;   // lo que suman las aulas incendiadas con la puerta abierta
         [SerializeField] float segundosHastaDenso = 45f;
