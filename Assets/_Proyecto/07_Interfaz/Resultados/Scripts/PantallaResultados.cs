@@ -39,7 +39,7 @@ namespace Proyecto.Interfaz
             int cumplidas = (gestor.AlarmaActivada ? 1 : 0) + (gestor.Rescatadas >= gestor.TotalHeridas ? 1 : 0) + (gestor.EnEncuentro ? 1 : 0)
                             + (Simulacro.BomberosLlamados ? 1 : 0);
             HUD.Texto(raiz, "Detalle", new Vector2(0.15f, 0.3f), new Vector2(0.85f, 0.72f), 36, TextAlignmentOptions.Center).text =
-                $"{gestor.Motivo}\n" + Victimas(gestor) + $"\nTiempo de evacuación: {HUD.Reloj(gestor.TiempoFinal)}\n" +
+                $"{gestor.Motivo}\n" + Victimas(gestor) + AvisoEdificio() + $"\nTiempo de evacuación: {HUD.Reloj(gestor.TiempoFinal)}\n" +
                 $"Heridos salvados: {gestor.Rescatadas}/{gestor.TotalHeridas} · Desorientados guiados: {gestor.Guiadas}\n" +
                 $"Personas evacuadas: {gestor.Evacuadas}/{gestor.TotalPersonas}\n" +
                 $"Misiones cumplidas: {cumplidas}/4 · Fuegos apagados: {PropagacionFuego.Apagados}";
@@ -54,6 +54,10 @@ namespace Proyecto.Interfaz
 
         static string Victimas(GestorMisiones g) => g.Victimas < 0 ? ""
             : $"<size=130%><color=#FF5548>Víctimas mortales: {g.Victimas}</color></size>\n";
+
+        // Sin bomberos la misión se puede cumplir igual, pero el edificio se pierde
+        static string AvisoEdificio() => Simulacro.BomberosLlamados ? ""
+            : "<color=#FFB03A>No se llamó a los bomberos: el edificio se consumió por las llamas.</color>\n";
 
         void Update()
         {

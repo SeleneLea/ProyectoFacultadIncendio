@@ -5,12 +5,12 @@ using UnityEngine.AI;
 namespace Proyecto.Incendio
 {
     /// <summary>
-    /// [REQ 4.3] A los pocos segundos de la alarma un derrumbe bloquea la salida de emergencia del hall.
+    /// [REQ 4.3] A los 2 minutos de la alarma un derrumbe bloquea la salida de emergencia del hall.
     /// Usa NavMeshObstacle con carve: las personas recalculan y salen por la puerta principal.
     /// </summary>
     public class RutaBloqueada : MonoBehaviour
     {
-        [SerializeField] float segundos = 35f;
+        [SerializeField] float segundos = 120f;
         [Header("Derrumbes: centro y tamaño de cada uno")]
         [SerializeField] Vector3[] centros = { new Vector3(-25.2f, 0f, -5.5f), new Vector3(-32.3f, 0f, -7.3f) };
         [SerializeField] Vector3[] tamanos = { new Vector3(10.4f, 2.6f, 0.9f), new Vector3(4.8f, 2.6f, 0.9f) };

@@ -12,7 +12,7 @@ namespace Proyecto.Misiones
     /// </summary>
     public class GestorMisiones : MonoBehaviour
     {
-        [SerializeField] float tiempoLimite = 360f;       // a los 6 minutos el edificio está en llamas
+        [SerializeField] float tiempoLimite = 330f;       // a los 5:30 el edificio está en llamas
         [SerializeField] Vector3 puntoEncuentro = new Vector3(-26.7f, 0f, -21.3f);
         [SerializeField] float radioEncuentro = 6f;
 

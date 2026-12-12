@@ -26,7 +26,7 @@ a las personas heridas y llegar al punto de encuentro.
 2. Rescatar a las 3 personas heridas (pisos 1, 2 y 4), que se desmayan al empezar el incendio: apuntarlas, **E**, y
    guiarlas hasta afuera.
 3. Llegar al punto de encuentro (patio, junto al parqueo).
-4. Llamar a los bomberos con **E** desde una computadora de la biblioteca (planta baja). Si se hace antes del minuto 6,
+4. Llamar a los bomberos con **E** desde una computadora de la biblioteca (planta baja). Si se hace antes del minuto 5:30,
    el incendio no consume el edificio (`06_Misiones/Scripts/LlamadaBomberos.cs`).
 
 Además hay 2 personas desorientadas que no se mueven hasta que el jugador las guía. El panel de misiones indica en qué
@@ -38,15 +38,16 @@ El daño por humo se recupera al respirar aire limpio. Las quemaduras y los golp
 barra de vida. A los 3 minutos de la alarma el fuego deja el ascensor fuera de servicio.
 
 **Éxito:** llegar al punto de encuentro con los 3 heridos fuera. **Fracaso:** quedarse sin vida,
-pasar 6 minutos desde la alarma, o terminar (F) sin todos los heridos.
+pasar 5 minutos y medio desde la alarma, o terminar (F) sin todos los heridos. Llamar a los bomberos no es
+obligatorio para ganar: si no se llaman, la pantalla final avisa que el edificio se consumió.
 
-A los 5 minutos el incendio se descontrola y a los 6 todo el edificio está en llamas
+A los 2 minutos se produce el derrumbe. A los 4 el incendio se descontrola y a los 5:30 todo el edificio está en llamas
 (`04_Incendio/Fuego/Scripts/IncendioTotal.cs`). La pantalla final cuenta como víctimas a quienes quedaron dentro.
 
 ## Salidas
 
 - Puerta principal (frente del hall).
-- Salida de emergencia por el hall/galería (queda bloqueada por un derrumbe a los 35 s).
+- Salida de emergencia por el hall/galería (queda bloqueada por un derrumbe a los 2 minutos).
 - Balcón del piso 1: se puede saltar a planta baja perdiendo vida.
 - Las escaleras conectan todos los pisos. El ascensor funciona, pero un letrero advierte no usarlo en incendio.
 

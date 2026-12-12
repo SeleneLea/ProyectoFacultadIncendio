@@ -169,7 +169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 141f0a18fb069854492c3582792a047b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Proyecto.Incendio.RutaBloqueada
-  segundos: 35
+  segundos: 120
   centros:
   - {x: -25.2, y: 0, z: -5.5}
   - {x: -32.3, y: 0, z: -7.3}
@@ -216,6 +216,7 @@ MonoBehaviour:
   danoAgachado: 1
   humoDeFocoEnPasillo: 0.45
   humoDeAulasAbiertas: 0.55
+  alcanceHumoFuego: 7
   segundosHastaDenso: 45
   segundosEnDisiparse: 20
   desdeX: -18
@@ -325,11 +326,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5da76e4f91437c541b7da4e716b40cdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Proyecto.Incendio.IncendioTotal
-  segundosInicio: 300
-  segundosTotal: 358
+  segundosInicio: 240
+  segundosTotal: 328
   aceleracion: 6
   pasoX: 7
   origen: {x: 9.2, y: 14.4, z: -5}
+  fachadaZ: 8.3
+  alturaAzotea: 18.4
   fuego: {fileID: 2100000, guid: 6831b8a2de2cb0943bb94285efb9da1f, type: 2}
   humo: {fileID: 2100000, guid: 307a21c27e928c848910d8dd5ef476f0, type: 2}
 --- !u!1660057539 &9223372036854775807

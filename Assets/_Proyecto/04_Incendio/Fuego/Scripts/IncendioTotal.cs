@@ -6,14 +6,14 @@ using UnityEngine;
 namespace Proyecto.Incendio
 {
     /// <summary>
-    /// [REQ 4.2] Si nadie lo detiene, a los 5 minutos el incendio se descontrola: los focos crecen de forma
-    /// exponencial desde el laboratorio de origen y a los 6 minutos todo el edificio está en llamas.
+    /// [REQ 4.2] Si nadie lo detiene, a los 4 minutos el incendio se descontrola: los focos crecen de forma
+    /// exponencial desde el laboratorio de origen y a los 5 minutos y medio todo el edificio está en llamas.
     /// Se evita (o se detiene) llamando a los bomberos.
     /// </summary>
     public class IncendioTotal : MonoBehaviour
     {
-        [SerializeField] float segundosInicio = 300f;
-        [SerializeField] float segundosTotal = 358f;     // un poco antes de que termine el simulacro
+        [SerializeField] float segundosInicio = 240f;
+        [SerializeField] float segundosTotal = 328f;     // un poco antes de que termine el simulacro
         [SerializeField] float aceleracion = 6f;         // cuánto más rápido crece al final que al principio
         [SerializeField] float pasoX = 7f;               // separación entre focos
         [SerializeField] Vector3 origen = new Vector3(9.2f, 14.4f, -5f);
@@ -41,7 +41,7 @@ namespace Proyecto.Incendio
                 salud = FindAnyObjectByType<SaludJugador>();
                 humos = GetComponent<GestorHumo>();
                 Preparar();
-                Simulacro.Alerta("EL INCENDIO SE DESCONTROLA\nEn 1 minuto arderá todo el edificio");
+                Simulacro.Alerta("EL INCENDIO SE DESCONTROLA\nEn un minuto y medio arderá todo el edificio");
             }
 
             // Cantidad exponencial: (e^(k·x) - 1) / (e^k - 1), con x de 0 a 1
