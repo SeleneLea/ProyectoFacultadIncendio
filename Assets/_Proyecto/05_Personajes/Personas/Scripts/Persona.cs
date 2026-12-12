@@ -30,7 +30,7 @@ namespace Proyecto.Personajes
         bool guiada;                                     // ya la está llevando el jugador
         bool evacuando, porLaPrincipal;
 
-        public string Indicacion => Fuera ? "Ya está a salvo" : !NecesitaAyuda ? "Está evacuando" :
+        public string Indicacion => Fuera ? "Ya está a salvo" : !NecesitaAyuda ? (Simulacro.Fase == FaseSimulacro.Emergencia ? "Está evacuando" : "Está en clase") :
             Simulacro.Fase != FaseSimulacro.Emergencia ? "Está en clase" :
             conducta == Conducta.Herida && !Desmayada && !Siguiendo ? "Se siente mareada..." :
             Siguiendo ? "Te está siguiendo" : conducta == Conducta.Herida ? "E: ayudar a la persona herida" : "E: guiar a la persona desorientada";
