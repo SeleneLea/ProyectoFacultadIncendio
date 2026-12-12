@@ -78,7 +78,9 @@ namespace Proyecto.Incendio
                 for (int piso = 1; piso < 5; piso++)
                 {
                     fachada.Add(new Vector3(px, piso * 3.6f + 0.9f, -fachadaZ));
-                    fachada.Add(new Vector3(px, piso * 3.6f + 0.9f, fachadaZ));
+                    // La torre de la escalera sobresale 2 m en este lado
+                    bool torre = px > -27f && px < -19f;
+                    fachada.Add(new Vector3(px == -28f ? -29f : px, piso * 3.6f + 0.9f, torre ? fachadaZ + 2f : fachadaZ));
                 }
                 fachada.Add(new Vector3(px, alturaAzotea, -4f));
                 fachada.Add(new Vector3(px, alturaAzotea, 4f));
