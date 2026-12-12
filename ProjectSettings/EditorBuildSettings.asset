@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Proyecto/00_Raiz/Escenas/Raiz.unity
+    guid: a6a703234afcba2458f741920ed4f343
+  - enabled: 1
+    path: Assets/_Proyecto/01_Compartido/Escenas/Compartido.unity
+    guid: b25190b04a687d2478dc8da388c65db8
+  - enabled: 1
+    path: Assets/_Proyecto/02_Edificio/Escenas/Edificio.unity
+    guid: ce0a1cade4f1c034abeadb9cf0e3d092
+  - enabled: 1
+    path: Assets/_Proyecto/03_Emergencia/Escenas/Emergencia.unity
+    guid: 63ad4b9b5dad9f94d99ff61f55cf2e55
+  - enabled: 1
+    path: Assets/_Proyecto/04_Incendio/Escenas/Incendio.unity
+    guid: e9da96d7b03be454cae13ac8d6b49107
+  - enabled: 1
+    path: Assets/_Proyecto/05_Personajes/Escenas/Personajes.unity
+    guid: 0f5c015b43d12b34caf7508bd075332c
+  - enabled: 1
+    path: Assets/_Proyecto/06_Misiones/Escenas/Misiones.unity
+    guid: 53ed5c4a62a1072488c9f4acca45f35d
+  - enabled: 1
+    path: Assets/_Proyecto/07_Interfaz/Escenas/Interfaz.unity
+    guid: 86ba7e1142a54f94ba310c9ee58e74d1
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

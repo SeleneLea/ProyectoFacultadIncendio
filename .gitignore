@@ -1,0 +1,19 @@
+# Generado por Unity
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+# Ejecutable: se entrega aparte
+/Build/
+/Builds/
+# Editores
+/.vs/
+/.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+# Copias locales
+/Respaldo/
