@@ -30,7 +30,7 @@ namespace Proyecto.Interfaz
             raiz = Lienzo(transform, 10);
             velo = Panel(raiz, "Humo", Vector2.zero, Vector2.one, new Color(0.3f, 0.3f, 0.31f, 0f));
             dano = Panel(raiz, "Dano", Vector2.zero, Vector2.one, new Color(0.7f, 0f, 0f, 0f));
-            Panel(raiz, "MisionesFondo", new Vector2(0.008f, 0.7f), new Vector2(0.29f, 0.99f), new Color(0f, 0f, 0f, 0.55f));
+            Panel(raiz, "MisionesFondo", new Vector2(0.008f, 0.67f), new Vector2(0.29f, 0.99f), new Color(0f, 0f, 0f, 0.55f));
             var fondo = Panel(raiz, "VidaFondo", new Vector2(0.02f, 0.04f), new Vector2(0.27f, 0.07f), new Color(0f, 0f, 0f, 0.6f));
             barra = Panel(fondo.rectTransform, "Vida", Vector2.zero, Vector2.one, new Color(0.2f, 0.8f, 0.3f));
             quemado = Panel(fondo.rectTransform, "Quemado", Vector2.one, Vector2.one, new Color(0.42f, 0.16f, 0.05f));
@@ -95,6 +95,7 @@ namespace Proyecto.Interfaz
                 Marca(gestor.AlarmaActivada) + "Activar el pulsador de alarma\n" +
                 Marca(gestor.TotalHeridas > 0 && gestor.Rescatadas >= gestor.TotalHeridas) + $"Rescatar heridos: {gestor.Rescatadas}/{gestor.TotalHeridas}\n" +
                 Marca(gestor.EnEncuentro) + "Llegar al punto de encuentro\n" +
+                Marca(Simulacro.BomberosLlamados) + "Llamar a los bomberos (biblioteca)\n" +
                 (emergencia ? PorRescatar() : "") +
                 $"<size=80%>Personas fuera: {gestor.Evacuadas}/{gestor.TotalPersonas} · Fuegos apagados: {PropagacionFuego.Apagados}" +
                 (Extintor.EnMano != null ? $"\nExtintor: {Mathf.Max(0f, Extintor.EnMano.carga):0.0} s" : "") +

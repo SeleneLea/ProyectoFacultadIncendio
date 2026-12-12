@@ -32,6 +32,16 @@ namespace Proyecto.Compartido
             AlAlarma?.Invoke();
         }
 
+        /// <summary>[REQ 3] Con los bomberos en camino, el incendio ya no se extiende a todo el edificio.</summary>
+        public static bool BomberosLlamados { get; private set; }
+
+        public static void LlamarBomberos()
+        {
+            if (Fase != FaseSimulacro.Emergencia || BomberosLlamados) return;
+            BomberosLlamados = true;
+            Alerta("BOMBEROS AVISADOS\nLa facultad se salvará del incendio total");
+        }
+
         public static void BloquearRuta() => AlRutaBloqueada?.Invoke();
 
         public static void Terminar()
@@ -48,6 +58,7 @@ namespace Proyecto.Compartido
         public static void Reiniciar()
         {
             Fase = FaseSimulacro.Cargando;
+            BomberosLlamados = false;
             AlListo = AlAlarma = AlRutaBloqueada = AlTerminar = null;
             AlMensaje = null;
             AlAlerta = null;

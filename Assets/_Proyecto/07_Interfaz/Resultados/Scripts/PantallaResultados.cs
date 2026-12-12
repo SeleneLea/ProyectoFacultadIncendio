@@ -36,12 +36,13 @@ namespace Proyecto.Interfaz
             var titulo = HUD.Texto(raiz, "Titulo", new Vector2(0.1f, 0.74f), new Vector2(0.9f, 0.92f), 70, TextAlignmentOptions.Center);
             titulo.text = gestor.Exito ? "<color=#4CFF6A>SIMULACRO EXITOSO</color>" : "<color=#FF5548>SIMULACRO FALLIDO</color>";
 
-            int cumplidas = (gestor.AlarmaActivada ? 1 : 0) + (gestor.Rescatadas >= gestor.TotalHeridas ? 1 : 0) + (gestor.EnEncuentro ? 1 : 0);
+            int cumplidas = (gestor.AlarmaActivada ? 1 : 0) + (gestor.Rescatadas >= gestor.TotalHeridas ? 1 : 0) + (gestor.EnEncuentro ? 1 : 0)
+                            + (Simulacro.BomberosLlamados ? 1 : 0);
             HUD.Texto(raiz, "Detalle", new Vector2(0.15f, 0.3f), new Vector2(0.85f, 0.72f), 36, TextAlignmentOptions.Center).text =
                 $"{gestor.Motivo}\n" + Victimas(gestor) + $"\nTiempo de evacuación: {HUD.Reloj(gestor.TiempoFinal)}\n" +
                 $"Heridos salvados: {gestor.Rescatadas}/{gestor.TotalHeridas} · Desorientados guiados: {gestor.Guiadas}\n" +
                 $"Personas evacuadas: {gestor.Evacuadas}/{gestor.TotalPersonas}\n" +
-                $"Misiones cumplidas: {cumplidas}/3 · Fuegos apagados: {PropagacionFuego.Apagados}";
+                $"Misiones cumplidas: {cumplidas}/4 · Fuegos apagados: {PropagacionFuego.Apagados}";
 
             if (FindAnyObjectByType<EventSystem>() == null)
                 new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule)).transform.SetParent(transform);

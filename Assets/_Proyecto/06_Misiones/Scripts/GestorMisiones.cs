@@ -64,6 +64,11 @@ namespace Proyecto.Misiones
 
         void TiempoAgotado()
         {
+            if (Simulacro.BomberosLlamados)
+            {
+                Finalizar(false, $"Se acabó el tiempo. Los bomberos salvaron el edificio; quedaron {TotalPersonas - Evacuadas} persona(s) dentro.");
+                return;
+            }
             var j = salud.transform.position;
             bool jugadorFuera = j.y < 1f && (j.x < -39f || j.z < -9.5f);
             Victimas = TotalPersonas - Evacuadas + (jugadorFuera ? 0 : 1);

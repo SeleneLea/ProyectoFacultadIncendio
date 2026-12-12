@@ -26,6 +26,8 @@ a las personas heridas y llegar al punto de encuentro.
 2. Rescatar a las 3 personas heridas (pisos 1, 2 y 4), que se desmayan al empezar el incendio: apuntarlas, **E**, y
    guiarlas hasta afuera.
 3. Llegar al punto de encuentro (patio, junto al parqueo).
+4. Llamar a los bomberos con **E** desde una computadora de la biblioteca (planta baja). Si se hace antes del minuto 6,
+   el incendio no consume el edificio (`06_Misiones/Scripts/LlamadaBomberos.cs`).
 
 Además hay 2 personas desorientadas que no se mueven hasta que el jugador las guía. El panel de misiones indica en qué
 pisos necesitan ayuda y, si es tu piso, se ven con un borde brillante a través de las paredes.

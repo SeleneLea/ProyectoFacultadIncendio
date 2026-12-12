@@ -8,6 +8,7 @@ namespace Proyecto.Incendio
     /// <summary>
     /// [REQ 4.2] Si nadie lo detiene, a los 5 minutos el incendio se descontrola: los focos crecen de forma
     /// exponencial desde el laboratorio de origen y a los 6 minutos todo el edificio está en llamas.
+    /// Se evita (o se detiene) llamando a los bomberos.
     /// </summary>
     public class IncendioTotal : MonoBehaviour
     {
@@ -31,7 +32,7 @@ namespace Proyecto.Incendio
 
         void Update()
         {
-            if (Simulacro.Fase != FaseSimulacro.Emergencia) return;
+            if (Simulacro.Fase != FaseSimulacro.Emergencia || Simulacro.BomberosLlamados) return;
             float t = Simulacro.TiempoEmergencia;
             if (t < segundosInicio) return;
             if (!avisado)

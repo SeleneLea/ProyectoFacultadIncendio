@@ -83,7 +83,7 @@ namespace Proyecto.Compartido.EditorTools
                 Salto(go.transform, new Vector3(-32.25f, 4.8f, -7.94f), new Vector3(4.5f, 2.2f, 0.14f), Vector3.back, 180f);
                 Salto(go.transform, new Vector3(-32.25f, 4.8f, 7.94f), new Vector3(4.5f, 2.2f, 0.14f), Vector3.forward, 0f);
             });
-            Escena("06_Misiones/Escenas/Misiones", "Misiones", go => go.AddComponent<Proyecto.Misiones.GestorMisiones>());
+            Escena("06_Misiones/Escenas/Misiones", "Misiones", go => { go.AddComponent<Proyecto.Misiones.GestorMisiones>(); go.AddComponent<Proyecto.Misiones.LlamadaBomberos>(); });
             Escena("07_Interfaz/Escenas/Interfaz", "Interfaz", go =>
             {
                 go.AddComponent<Proyecto.Interfaz.HUD>();
