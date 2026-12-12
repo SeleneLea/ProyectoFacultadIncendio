@@ -32,6 +32,9 @@ pisos necesitan ayuda y, si es tu piso, se ven con un borde brillante a través 
 
 Hay aulas incendiadas: **cerrar su puerta** impide que el humo pase al pasillo.
 
+El daño por humo se recupera al respirar aire limpio. Las quemaduras y los golpes no: quedan marcados en marrón en la
+barra de vida. A los 3 minutos de la alarma el fuego deja el ascensor fuera de servicio.
+
 **Éxito:** llegar al punto de encuentro con los 3 heridos fuera. **Fracaso:** quedarse sin vida,
 pasar 300 s desde la alarma, o terminar (F) sin todos los heridos.
 

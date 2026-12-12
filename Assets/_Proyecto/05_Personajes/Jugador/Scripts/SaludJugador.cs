@@ -17,7 +17,10 @@ namespace Proyecto.Personajes.Jugador
         [SerializeField] float esperaParaRecuperar = 1.5f;
 
         public bool Recuperando { get; private set; }
-        float perdidoPorHumo, ultimoHumo;
+        float perdidoPorHumo, ultimoHumo, permanente, ultimaQuemadura = -10f;
+
+        /// <summary>Parte de la vida perdida que ya no se recupera (quemaduras y golpes).</summary>
+        public float FraccionPermanente => permanente / vidaMaxima;
 
         public float Vida { get; private set; }
         public float Fraccion => Vida / vidaMaxima;
@@ -57,11 +60,21 @@ namespace Proyecto.Personajes.Jugador
         /// <summary>El daño por humo se puede recuperar de a poco respirando aire limpio.</summary>
         public void DanarPorHumo(float cantidad)
         {
-            if (cantidad <= 0f) return;
-            float antes = Vida;
+            float perdido = Restar(cantidad);
+            // El humo que se respira mientras se está en las llamas cuenta como quemadura
+            if (Time.time - ultimaQuemadura < 0.5f) permanente += perdido;
+            else
+            {
+                perdidoPorHumo += perdido;
+                if (perdido > 0f) ultimoHumo = Time.time;
+            }
+        }
+
+        /// <summary>Daño por fuego: no se cura.</summary>
+        public void Quemar(float cantidad)
+        {
+            ultimaQuemadura = Time.time;
             Danar(cantidad);
-            perdidoPorHumo += antes - Vida;
-            ultimoHumo = Time.time;
         }
 
         void Update()
@@ -74,11 +87,16 @@ namespace Proyecto.Personajes.Jugador
             Vida = Mathf.Min(vidaMaxima, Vida + r);
         }
 
-        public void Danar(float cantidad)
+        /// <summary>Daño que no se cura (fuego, caídas).</summary>
+        public void Danar(float cantidad) => permanente += Restar(cantidad);
+
+        float Restar(float cantidad)
         {
-            if (Simulacro.Fase == FaseSimulacro.Terminado || cantidad <= 0f) return;
+            if (Simulacro.Fase == FaseSimulacro.Terminado || cantidad <= 0f) return 0f;
+            float antes = Vida;
             Vida = Mathf.Max(0f, Vida - cantidad);
             UltimoDano = Time.time;
+            return antes - Vida;
         }
     }
 }

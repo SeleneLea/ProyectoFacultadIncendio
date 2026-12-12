@@ -13,7 +13,7 @@ namespace Proyecto.Interfaz
     /// <summary>Vida, tiempo, misiones, avisos y efectos de humo y daño.</summary>
     public class HUD : MonoBehaviour
     {
-        Image barra, velo, dano;
+        Image barra, velo, dano, quemado;
         TextMeshProUGUI tiempo, misiones, mensaje, cargando;
         RectTransform raiz;
         float borrarMensaje, refrescar, borrarAlerta;
@@ -33,6 +33,7 @@ namespace Proyecto.Interfaz
             Panel(raiz, "MisionesFondo", new Vector2(0.008f, 0.7f), new Vector2(0.29f, 0.99f), new Color(0f, 0f, 0f, 0.55f));
             var fondo = Panel(raiz, "VidaFondo", new Vector2(0.02f, 0.04f), new Vector2(0.27f, 0.07f), new Color(0f, 0f, 0f, 0.6f));
             barra = Panel(fondo.rectTransform, "Vida", Vector2.zero, Vector2.one, new Color(0.2f, 0.8f, 0.3f));
+            quemado = Panel(fondo.rectTransform, "Quemado", Vector2.one, Vector2.one, new Color(0.42f, 0.16f, 0.05f));
             Texto(raiz, "Controles", new Vector2(0.3f, 0.01f), new Vector2(0.98f, 0.05f), 18, TextAlignmentOptions.BottomRight)
                 .text = "WASD moverse · Shift correr · C agacharse · E interactuar · Clic: extintor / puerta · Esc soltar mouse";
             tiempo = Texto(raiz, "Tiempo", new Vector2(0.35f, 0.9f), new Vector2(0.65f, 0.98f), 40, TextAlignmentOptions.Top);
@@ -70,6 +71,8 @@ namespace Proyecto.Interfaz
         {
             if (salud == null) return;
             barra.rectTransform.anchorMax = new Vector2(salud.Fraccion, 1f);
+            // El extremo marrón de la barra es vida perdida por quemaduras o golpes, que no vuelve
+            quemado.rectTransform.anchorMin = new Vector2(Mathf.Max(salud.Fraccion, 1f - salud.FraccionPermanente), 0f);
             barra.color = Color.Lerp(new Color(0.85f, 0.15f, 0.1f), new Color(0.2f, 0.8f, 0.3f), salud.Fraccion);
             float d = humo.DensidadEnJugador * (salud.Agachado ? 0.2f : 0.65f);
             velo.color = new Color(0.3f, 0.3f, 0.31f, Mathf.MoveTowards(velo.color.a, d, Time.deltaTime));

@@ -72,7 +72,7 @@ namespace Proyecto.Incendio
 
             var d = salud.transform.position - transform.position;
             if (Mathf.Abs(d.y) < 1.8f && new Vector2(d.x, d.z).magnitude < 0.45f * Tam + 0.2f)
-                salud.Danar(danoPorSegundo * Time.deltaTime);
+                salud.Quemar(danoPorSegundo * Time.deltaTime);
         }
 
         void Aplicar()
