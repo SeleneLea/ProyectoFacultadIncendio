@@ -1,0 +1,87 @@
+using Proyecto.Personajes.Jugador;
+using UnityEngine;
+using Proyecto.Compartido;
+
+namespace Proyecto.Incendio
+{
+    /// <summary>
+    /// [REQ 4.1 / 4.2] Un foco de fuego. Crece con el tiempo. Mientras es pequeño se apaga con el extintor;
+    /// cuando es grande ya no se puede apagar y obliga a evacuar.
+    /// </summary>
+    public class Fuego : MonoBehaviour
+    {
+        public const float TamGrande = 1.6f;
+        public float Tam { get; private set; } = 0.6f;
+        public bool Grande => Tam >= TamGrande;
+
+        float maximo, crecimiento, danoPorSegundo = 18f;
+        ParticleSystem llamas, humo;
+        Light luz;
+        SphereCollider zona;
+        SaludJugador salud;
+
+        public void Iniciar(bool grande, float velocidadCrecimiento, Material matFuego, Material matHumo, SaludJugador s, float tamMaximo = 2.2f)
+        {
+            salud = s;
+            Tam = grande ? TamGrande + 0.2f : 0.6f;
+            maximo = tamMaximo;
+            crecimiento = velocidadCrecimiento;
+            llamas = Utiles.Particulas(transform, "Llamas", matFuego, new Color(1f, 0.32f, 0.02f), 0.75f, 1.5f, 0.55f, 55f, 60);
+            var centro = Utiles.Particulas(llamas.transform, "Nucleo", matFuego, new Color(1f, 0.85f, 0.15f), 0.5f, 1.1f, 0.3f, 35f, 30);
+            centro.transform.localRotation = Quaternion.identity;
+            var modo = centro.main; modo.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            humo = Utiles.Particulas(transform, "HumoFuego", matHumo, new Color(0.18f, 0.18f, 0.18f, 0.5f), 2.5f, 0.7f, 1.1f, 5f, 16);
+            var go = new GameObject("Resplandor");
+            go.transform.SetParent(transform, false);
+            go.transform.localPosition = Vector3.up * 0.8f;
+            luz = go.AddComponent<Light>();
+            luz.type = LightType.Point;
+            luz.color = new Color(1f, 0.5f, 0.15f);
+            luz.range = 6f;
+            luz.shadows = LightShadows.None;
+            // Trigger: el raycast del extintor lo detecta, pero no bloquea el paso
+            zona = gameObject.AddComponent<SphereCollider>();
+            zona.isTrigger = true;
+            Aplicar();
+        }
+
+        /// <summary>El extintor reduce el fuego. Devuelve false si ya es demasiado grande.</summary>
+        public bool Rociar(float cantidad)
+        {
+            if (Grande) return false;
+            Tam -= cantidad;
+            if (Tam <= 0.15f)
+            {
+                Simulacro.Mensaje("¡Fuego apagado!");
+                PropagacionFuego.Apagados++;
+                Destroy(gameObject);
+            }
+            else Aplicar();
+            return true;
+        }
+
+        void Update()
+        {
+            if (Simulacro.Fase != FaseSimulacro.Emergencia) return;
+            if (Tam < maximo)
+            {
+                Tam = Mathf.Min(maximo, Tam + crecimiento * Time.deltaTime);
+                Aplicar();
+            }
+            luz.intensity = 0.8f + Mathf.PerlinNoise(Time.time * 8f, transform.position.x) * 1.2f;
+
+            var d = salud.transform.position - transform.position;
+            if (Mathf.Abs(d.y) < 1.8f && new Vector2(d.x, d.z).magnitude < 0.45f * Tam + 0.2f)
+                salud.Danar(danoPorSegundo * Time.deltaTime);
+        }
+
+        void Aplicar()
+        {
+            llamas.transform.localScale = humo.transform.localScale = Vector3.one * Tam;
+            var m = llamas.main; m.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            var h = humo.main; h.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            zona.radius = 0.4f * Tam;
+            zona.center = Vector3.up * 0.4f * Tam;
+        }
+    }
+}
