@@ -14,7 +14,15 @@ namespace Proyecto.Incendio
         public float Tam { get; private set; } = 0.6f;
         public bool Grande => Tam >= TamGrande;
 
+        /// <summary>Focos encendidos; GestorHumo los usa para el humo que rodea a los grandes.</summary>
+        public static readonly System.Collections.Generic.List<Fuego> Todos = new System.Collections.Generic.List<Fuego>();
+
+        void OnEnable() => Todos.Add(this);
+        void OnDisable() => Todos.Remove(this);
+
         float maximo, crecimiento, danoPorSegundo = 18f;
+        Material materialHumo;
+        bool conNube;
         ParticleSystem llamas, humo;
         Light luz;
         SphereCollider zona;
@@ -23,6 +31,8 @@ namespace Proyecto.Incendio
         public void Iniciar(bool grande, float velocidadCrecimiento, Material matFuego, Material matHumo, SaludJugador s, float tamMaximo = 2.2f, bool ligero = false, bool conLuz = true)
         {
             salud = s;
+            materialHumo = matHumo;
+            conNube = !ligero;
             Tam = grande ? TamGrande + 0.2f : 0.6f;
             maximo = tamMaximo;
             crecimiento = velocidadCrecimiento;
@@ -75,11 +85,30 @@ namespace Proyecto.Incendio
                 Tam = Mathf.Min(maximo, Tam + crecimiento * Time.deltaTime);
                 Aplicar();
             }
+            if (conNube && Grande) Nube();
             if (luz != null) luz.intensity = 0.8f + Mathf.PerlinNoise(Time.time * 8f, transform.position.x) * 1.2f;
 
             var d = salud.transform.position - transform.position;
             if (Mathf.Abs(d.y) < 1.8f && new Vector2(d.x, d.z).magnitude < 0.45f * Tam + 0.2f)
                 salud.Quemar(danoPorSegundo * Time.deltaTime);
+        }
+
+        /// <summary>[REQ 4.2] Un fuego grande se rodea de humo: más espeso cuanto más cerca.</summary>
+        void Nube()
+        {
+            conNube = false;
+            Capa("HumoAlrededor", new Vector3(7f, 1.2f, 3.2f), 2.2f, 0.24f, 13f);
+            Capa("HumoDenso", new Vector3(3f, 1.6f, 2.2f), 1.7f, 0.42f, 14f);
+        }
+
+        void Capa(string nombre, Vector3 volumen, float tam, float opacidad, float porSegundo)
+        {
+            var ps = Utiles.Particulas(transform, nombre, materialHumo, new Color(0.27f, 0.27f, 0.28f, opacidad), 5f, 0.08f, tam, porSegundo, 80);
+            ps.transform.position = transform.position + Vector3.up * 1.5f;
+            ps.transform.rotation = Quaternion.identity;
+            var forma = ps.shape;
+            forma.shapeType = ParticleSystemShapeType.Box;
+            forma.scale = volumen;
         }
 
         void Aplicar()

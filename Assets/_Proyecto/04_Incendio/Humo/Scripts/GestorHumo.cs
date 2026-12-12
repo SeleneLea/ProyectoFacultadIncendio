@@ -16,6 +16,7 @@ namespace Proyecto.Incendio
         [SerializeField] float danoAgachado = 1f;
         [SerializeField] float humoDeFocoEnPasillo = 0.45f;   // densidad que alcanza el pasillo por su propio fuego
         [SerializeField] float humoDeAulasAbiertas = 0.55f;   // lo que suman las aulas incendiadas con la puerta abierta
+        [SerializeField] float alcanceHumoFuego = 7f;       // hasta dónde llega el humo que rodea a un fuego grande
         [SerializeField] float segundosHastaDenso = 45f;
         [SerializeField] float segundosEnDisiparse = 20f;
         [SerializeField] float desdeX = -18f, hastaX = 24f, mediaAnchura = 1.4f;
@@ -103,7 +104,25 @@ namespace Proyecto.Incendio
                 bool dentro = EnPiso(p, z.piso) && p.x > DesdeX(z.piso) && p.x < HastaX(z.piso) && Mathf.Abs(p.z) < (z.piso == 0 ? 5f : mediaAnchura + 0.2f);
                 if (dentro) DensidadEnJugador = Mathf.Max(DensidadEnJugador, z.densidad);
             }
+            // Humo alrededor de los fuegos grandes: cuanto más cerca, más denso
+            foreach (var f in Fuego.Todos)
+            {
+                if (!f.Grande) continue;
+                var d = p - f.transform.position;
+                if (d.y < -0.5f || d.y > 2.5f) continue;
+                if (SeparadoPorPuerta(f, p)) continue;
+                float cerca = Mathf.Clamp01((alcanceHumoFuego - new Vector2(d.x, d.z).magnitude) / (alcanceHumoFuego - 1f));
+                DensidadEnJugador = Mathf.Max(DensidadEnJugador, cerca);
+            }
             salud.DanarPorHumo((salud.Agachado ? danoAgachado : danoDePie) * DensidadEnJugador * Time.deltaTime);
+        }
+
+        // El humo de un aula con la puerta cerrada no alcanza a quien está fuera de ella
+        bool SeparadoPorPuerta(Fuego f, Vector3 p)
+        {
+            foreach (var a in aulas)
+                if (a.fuego == f) return a.puerta != null && a.puerta.Cerrada && p.z * a.lado <= 1.6f;
+            return false;
         }
 
         static bool EnPiso(Vector3 p, int piso) => p.y > piso * 3.6f - 0.5f && p.y < piso * 3.6f + 2.5f;
