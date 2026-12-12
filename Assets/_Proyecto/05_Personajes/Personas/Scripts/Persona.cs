@@ -26,7 +26,8 @@ namespace Proyecto.Personajes
         TMPro.TextMeshPro aviso;
         Vector3[] rondas;
         Vector3 meta, ultima;
-        float proximo, atascado, reaccion;
+        float proximo, atascado, reaccion, velocidadBase;
+        bool guiada;                                     // ya la está llevando el jugador
         bool evacuando, porLaPrincipal;
 
         public string Indicacion => Fuera ? "Ya está a salvo" : !NecesitaAyuda ? "Está evacuando" :
@@ -37,6 +38,7 @@ namespace Proyecto.Personajes
         public void Iniciar(GestorPersonas g, NavMeshAgent a, Transform visual, Vector3[] puntosPiso, TMPro.TextMeshPro letrero)
         {
             gestor = g; agente = a; cuerpo = visual; rondas = puntosPiso; aviso = letrero;
+            velocidadBase = a.speed;
             porLaPrincipal = Random.value < 0.35f;      // variar la ruta
             proximo = Time.time + Random.Range(0f, 4f);
         }
@@ -47,6 +49,8 @@ namespace Proyecto.Personajes
             if (conducta == Conducta.Herida && !Desmayada) return;
             jugador = gestor.Jugador;
             Siguiendo = true;
+            guiada = true;
+            agente.acceleration = 20f;
             Levantarse();
             aviso.text = "";
             agente.isStopped = false;
@@ -87,8 +91,10 @@ namespace Proyecto.Personajes
                 if (Siguiendo || evacuando || NecesitaAyuda) IrAlPunto();
             }
 
+            if (guiada) AjustarPaso();
+
             if (Time.time < proximo) return;
-            proximo = Time.time + 0.4f;
+            proximo = Time.time + (Siguiendo ? 0.2f : 0.4f);
 
             if (Fuera) return;
             if (Siguiendo) { agente.SetDestination(jugador.position); return; }
@@ -135,6 +141,17 @@ namespace Proyecto.Personajes
             var dir = d.sqrMagnitude > 0.001f ? d.normalized : transform.forward;
             // Un poco hacia un lado, para no quedar trabados frente a frente
             agente.Move((dir + Vector3.Cross(Vector3.up, dir) * 0.4f) * Mathf.Min(falta, 3f * Time.deltaTime));
+        }
+
+        /// <summary>[REQ 3] Si el jugador corre, la persona guiada también corre hasta llegar.</summary>
+        void AjustarPaso()
+        {
+            var v = gestor.Jugador.GetComponent<CharacterController>().velocity;
+            v.y = 0f;
+            float paso = Mathf.Max(velocidadBase, v.magnitude * 1.05f);
+            if (Siguiendo && Vector3.Distance(transform.position, gestor.Jugador.position) > 4f) paso = 5.8f;   // se quedó atrás
+            // Ya afuera no vuelve a frenar: sigue al ritmo más rápido que alcanzó
+            agente.speed = Fuera ? Mathf.Max(agente.speed, paso) : paso;
         }
 
         void AbrirPuertas()
