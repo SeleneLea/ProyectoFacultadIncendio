@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb11b4570b38c01499e1e5ec761ecc8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Proyecto.Incendio.AveriaAscensor
-  segundos: 75
+  segundos: 180
   frenteAscensor: {x: -24, y: 0, z: -2}
   fuego: {fileID: 2100000, guid: 6831b8a2de2cb0943bb94285efb9da1f, type: 2}
   humo: {fileID: 2100000, guid: 307a21c27e928c848910d8dd5ef476f0, type: 2}

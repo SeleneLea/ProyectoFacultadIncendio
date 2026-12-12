@@ -12,7 +12,7 @@ namespace Proyecto.Incendio
     /// </summary>
     public class AveriaAscensor : MonoBehaviour
     {
-        [SerializeField] float segundos = 75f;                                  // tras la alarma
+        [SerializeField] float segundos = 180f;                                  // tras la alarma
         [SerializeField] Vector3 frenteAscensor = new Vector3(-24f, 0f, -2f);   // en planta baja
         public Material fuego, humo;
         bool averiado;
