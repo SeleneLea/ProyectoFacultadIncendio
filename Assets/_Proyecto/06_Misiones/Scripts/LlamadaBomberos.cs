@@ -4,11 +4,11 @@ using UnityEngine;
 namespace Proyecto.Misiones
 {
     /// <summary>
-    /// [REQ 3] Misión extra: llamar a los bomberos desde una computadora de la biblioteca (planta baja).
+    /// [REQ 3] Misión extra: llamar a los bomberos desde la computadora del fondo de la biblioteca (planta baja).
     /// </summary>
     public class LlamadaBomberos : MonoBehaviour
     {
-        [SerializeField] Vector3[] computadoras = { new Vector3(-8.67f, 0.75f, 0.2f), new Vector3(-8.67f, 0.75f, 4.5f) };
+        [SerializeField] Vector3[] computadoras = { new Vector3(-8.67f, 0.75f, 4.5f) };
 
         void Awake() => Simulacro.AlListo += Crear;
 
