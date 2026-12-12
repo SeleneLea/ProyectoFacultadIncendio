@@ -1,0 +1,195 @@
+using System.Collections;
+using Proyecto.Compartido;
+using Proyecto.Edificio;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Proyecto.Personajes
+{
+    public enum Conducta { Normal, Apurada, Lenta, Desorientada, Herida }
+
+    /// <summary>
+    /// [REQ 2] Una persona: antes de la alarma camina entre pasillo y aulas de su piso; con la alarma evacúa
+    /// al punto de encuentro. [REQ 3] Las desorientadas y heridas solo se mueven si el jugador las guía (tecla E).
+    /// </summary>
+    public class Persona : MonoBehaviour, IInteractuable
+    {
+        public Conducta conducta;
+        public bool Siguiendo { get; private set; }
+        public bool Fuera { get; private set; }          // ya salió del edificio
+        public bool Desmayada { get; private set; }
+        public bool NecesitaAyuda => conducta == Conducta.Desorientada || conducta == Conducta.Herida;
+
+        GestorPersonas gestor;
+        NavMeshAgent agente;
+        Transform cuerpo, jugador;
+        TMPro.TextMeshPro aviso;
+        Vector3[] rondas;
+        Vector3 meta, ultima;
+        float proximo, atascado, reaccion;
+        bool evacuando, porLaPrincipal;
+
+        public string Indicacion => Fuera ? "Ya está a salvo" : !NecesitaAyuda ? "Está evacuando" :
+            Simulacro.Fase != FaseSimulacro.Emergencia ? "Está en clase" :
+            conducta == Conducta.Herida && !Desmayada && !Siguiendo ? "Se siente mareada..." :
+            Siguiendo ? "Te está siguiendo" : conducta == Conducta.Herida ? "E: ayudar a la persona herida" : "E: guiar a la persona desorientada";
+
+        public void Iniciar(GestorPersonas g, NavMeshAgent a, Transform visual, Vector3[] puntosPiso, TMPro.TextMeshPro letrero)
+        {
+            gestor = g; agente = a; cuerpo = visual; rondas = puntosPiso; aviso = letrero;
+            porLaPrincipal = Random.value < 0.35f;      // variar la ruta
+            proximo = Time.time + Random.Range(0f, 4f);
+        }
+
+        public void Interactuar()
+        {
+            if (!NecesitaAyuda || Fuera || Siguiendo || Simulacro.Fase != FaseSimulacro.Emergencia) return;
+            if (conducta == Conducta.Herida && !Desmayada) return;
+            jugador = gestor.Jugador;
+            Siguiendo = true;
+            Levantarse();
+            aviso.text = "";
+            agente.isStopped = false;
+            agente.stoppingDistance = 1.3f;
+            Simulacro.Mensaje("Una persona te está siguiendo. Guíala hasta afuera.");
+        }
+
+        /// <summary>Llamado por el gestor al sonar la alarma.</summary>
+        public void Alarmar()
+        {
+            if (NecesitaAyuda)
+            {
+                if (agente.isOnNavMesh) agente.ResetPath();
+                // [REQ 3] Nadie está desmayado antes del incendio: el humo los tumba unos segundos después
+                if (conducta == Conducta.Herida) StartCoroutine(Desmayarse(Random.Range(2f, 5f)));
+                else aviso.text = "¿?";
+                return;
+            }
+            reaccion = Time.time + Random.Range(0.3f, conducta == Conducta.Lenta ? 6f : 3f);
+            evacuando = true;
+        }
+
+        void Update()
+        {
+            if (agente == null || !agente.enabled || !agente.isOnNavMesh) return;
+            ApartarseDelJugador();
+            AbrirPuertas();
+
+            // Animación simple de caminata
+            float v = agente.velocity.magnitude;
+            if (conducta != Conducta.Herida || Siguiendo || Fuera)
+                cuerpo.localPosition = Vector3.up * (v > 0.2f ? Mathf.Abs(Mathf.Sin(Time.time * 8f)) * 0.05f : 0f);
+
+            var p = transform.position;
+            if (!Fuera && p.y < 1f && (p.x < -39f || p.z < -9.5f) && Simulacro.Fase == FaseSimulacro.Emergencia)
+            {
+                Fuera = true;
+                if (Siguiendo || evacuando || NecesitaAyuda) IrAlPunto();
+            }
+
+            if (Time.time < proximo) return;
+            proximo = Time.time + 0.4f;
+
+            if (Fuera) return;
+            if (Siguiendo) { agente.SetDestination(jugador.position); return; }
+            if (evacuando) { if (Time.time >= reaccion) Evacuar(p); return; }
+            if (Simulacro.Fase == FaseSimulacro.Normal && !agente.pathPending && agente.remainingDistance < 0.6f)
+            {
+                agente.SetDestination(rondas[Random.Range(0, rondas.Length)]);
+                proximo = Time.time + Random.Range(2f, 7f);   // se queda un rato antes de seguir
+            }
+        }
+
+        void Evacuar(Vector3 p)
+        {
+            if (!agente.hasPath && !agente.pathPending) { IrAlPunto(); return; }
+            // Si se traba en una puerta o la escalera, recalcula
+            atascado = (p - ultima).sqrMagnitude < 0.04f ? atascado + 0.4f : 0f;
+            ultima = p;
+            if (atascado > 4f)
+            {
+                atascado = 0f;
+                agente.avoidancePriority = Random.Range(10, 90);
+                IrAlPunto();
+            }
+        }
+
+        void IrAlPunto()
+        {
+            meta = gestor.PuntoEncuentro + new Vector3(Random.Range(-4.5f, 4.5f), 0f, Random.Range(-4.5f, 4.5f));
+            // Algunas pasan primero por la salida principal
+            if (porLaPrincipal && !Fuera) meta = gestor.salidaPrincipal;
+            if (porLaPrincipal && Fuera) porLaPrincipal = false;
+            agente.stoppingDistance = 0.3f;
+            agente.SetDestination(meta);
+        }
+
+        /// <summary>El jugador no atraviesa a las personas: al chocar, ellas ceden el paso.</summary>
+        void ApartarseDelJugador()
+        {
+            var d = transform.position - gestor.Jugador.position;
+            if (Mathf.Abs(d.y) > 1.2f) return;
+            d.y = 0f;
+            float falta = 0.68f - d.magnitude;
+            if (falta <= 0f) return;
+            var dir = d.sqrMagnitude > 0.001f ? d.normalized : transform.forward;
+            // Un poco hacia un lado, para no quedar trabados frente a frente
+            agente.Move((dir + Vector3.Cross(Vector3.up, dir) * 0.4f) * Mathf.Min(falta, 3f * Time.deltaTime));
+        }
+
+        void AbrirPuertas()
+        {
+            var rumbo = agente.desiredVelocity;
+            if (rumbo.sqrMagnitude < 0.04f) return;
+            foreach (var puerta in Puerta.Todas)
+            {
+                if (!puerta.Cerrada || !puerta.EnElVano(transform.position, 1f)) continue;
+                // Solo si camina hacia la puerta, no si pasa de largo
+                var l = puerta.transform.InverseTransformPoint(transform.position);
+                if (puerta.transform.InverseTransformDirection(rumbo).z * l.z < -0.15f) puerta.Abrir();
+            }
+        }
+
+        IEnumerator Desmayarse(float espera)
+        {
+            yield return new WaitForSeconds(espera);
+            if (agente.isOnNavMesh) agente.ResetPath();
+            // Busca dónde caer sin atravesar muebles ni paredes
+            gestor.LugarParaCaer(this, out var pos, out var giro);
+            agente.enabled = false;
+            var desde = transform.position;
+            var girando = transform.rotation;
+            for (float t = 0f; t < 1f; t += Time.deltaTime / 0.7f)
+            {
+                transform.SetPositionAndRotation(Vector3.Lerp(desde, pos, t), Quaternion.Slerp(girando, giro, t));
+                cuerpo.localRotation = Quaternion.Euler(-90f * t * t, 0f, 0f);
+                cuerpo.localPosition = Vector3.up * (0.16f * t);
+                yield return null;
+            }
+            transform.SetPositionAndRotation(pos, giro);
+            Acostar(true);
+            aviso.text = "¡AYUDA!";
+        }
+
+        void Levantarse()
+        {
+            if (!Desmayada) return;
+            Acostar(false);
+            agente.enabled = true;
+            agente.Warp(transform.position);
+        }
+
+        /// <summary>Ajusta el cuerpo, la colisión y el letrero a la postura.</summary>
+        void Acostar(bool si)
+        {
+            Desmayada = si;
+            cuerpo.localRotation = Quaternion.Euler(si ? -90f : 0f, 0f, 0f);
+            cuerpo.localPosition = si ? Vector3.up * 0.16f : Vector3.zero;
+            var col = GetComponent<CapsuleCollider>();
+            col.direction = si ? 2 : 1;                       // 2 = acostada a lo largo del eje Z
+            col.radius = si ? 0.2f : 0.28f;
+            col.center = si ? new Vector3(0f, 0.2f, -0.88f) : new Vector3(0f, 0.88f, 0f);
+            aviso.transform.localPosition = si ? new Vector3(0f, 0.85f, -0.9f) : Vector3.up * 2.05f;
+        }
+    }
+}
