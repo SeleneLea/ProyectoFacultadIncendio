@@ -16,7 +16,7 @@ namespace Proyecto.Misiones
         {
             foreach (var p in computadoras)
             {
-                // Zona para apuntar sobre la PC del modelo (la PC no trae colisionador)
+                // Zona para apuntar sobre la PC del modelo 
                 var go = new GameObject("TelefonoBomberos");
                 go.transform.SetParent(transform);
                 go.transform.position = p + Vector3.up * 0.3f;
