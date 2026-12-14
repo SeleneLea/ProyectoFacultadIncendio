@@ -13,9 +13,11 @@ namespace Proyecto.Emergencia
         [Header("Posiciones de los pulsadores (z = 1.34: pegados a la pared del pasillo)")]
         [SerializeField] Vector3[] pulsadores =
         {
-            new Vector3(-3f, 8.5f, 1.34f),     // piso 2, cerca del inicio
-            new Vector3(-6f, 4.9f, 1.34f),     // piso 1
-            new Vector3(-6f, 15.7f, 1.34f),    // piso 4
+            new Vector3(-31f, 1.35f, 1.64f),     // hall planta baja
+            new Vector3(-16f, 4.9f, 1.34f),      // piso 1, lejos de las puertas y sus letreros
+            new Vector3(-16f, 8.5f, 1.34f),      // piso 2
+            new Vector3(-16f, 12.1f, 1.34f),     // piso 3
+            new Vector3(-16f, 15.7f, 1.34f),     // piso 4
         };
         public Material rojo;
 
