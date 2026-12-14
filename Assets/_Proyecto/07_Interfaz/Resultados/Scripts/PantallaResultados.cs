@@ -50,6 +50,7 @@ namespace Proyecto.Interfaz
             boton.raycastTarget = true;
             boton.gameObject.AddComponent<Button>().onClick.AddListener(CargadorEscenas.Reiniciar);
             HUD.Texto(boton.rectTransform, "Texto", Vector2.zero, Vector2.one, 36, TextAlignmentOptions.Center).text = "Reiniciar (R)";
+            HUD.Texto(raiz, "Salir", new Vector2(0.3f, 0.07f), new Vector2(0.7f, 0.12f), 26, TextAlignmentOptions.Center).text = "Esc: salir del juego";
         }
 
         static string Victimas(GestorMisiones g) => g.Victimas < 0 ? ""
@@ -61,7 +62,17 @@ namespace Proyecto.Interfaz
 
         void Update()
         {
-            if (visible && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) CargadorEscenas.Reiniciar();
+            if (!visible || Keyboard.current == null) return;
+            if (Keyboard.current.rKey.wasPressedThisFrame) CargadorEscenas.Reiniciar();
+            // Aquí el mouse ya está libre, así que basta un Esc para salir
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#else
+                Application.Quit();
+#endif
+            }
         }
     }
 }

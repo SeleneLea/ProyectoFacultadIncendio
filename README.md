@@ -19,7 +19,7 @@ a las personas heridas y llegar al punto de encuentro.
 | Clic izquierdo | Cerrar / abrir la puerta apuntada; mantener para usar el extintor |
 | F | Terminar el simulacro en el punto de encuentro aunque falten heridos |
 | R | Reiniciar (en la pantalla de resultados) |
-| Esc | Soltar el mouse |
+| Esc | Soltar el mouse; una segunda vez cierra el juego |
 
 ## Misiones
 

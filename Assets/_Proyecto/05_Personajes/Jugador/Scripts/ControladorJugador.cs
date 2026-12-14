@@ -7,7 +7,7 @@ namespace Proyecto.Personajes.Jugador
     /// <summary>
     /// Jugador en primera persona. WASD o flechas para caminar, mouse para mirar, Shift para correr,
     /// C o Ctrl para agacharse, Espacio para saltar (junto a una baranda del balcón, salta a planta baja),
-    /// E para usar botones, Esc para soltar el mouse y clic para volver a capturarlo.
+    /// E para usar botones, Esc para soltar el mouse, Esc otra vez para salir y clic para volver a capturarlo.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class ControladorJugador : MonoBehaviour
@@ -31,6 +31,7 @@ namespace Proyecto.Personajes.Jugador
         IInteractuable mirando;
         float inclinacion, caida;
         Vector3 inicio;
+        bool salirPendiente;          // ya se pulsó Esc una vez
         SaltoBalcon balcon;           // baranda al alcance, si hay
 
         void Awake()
@@ -60,8 +61,13 @@ namespace Proyecto.Personajes.Jugador
             if (teclado == null || raton == null) return;
 
             bool capturado = Cursor.lockState == CursorLockMode.Locked;
-            if (teclado.escapeKey.wasPressedThisFrame) Capturar(false);
-            else if (raton.leftButton.wasPressedThisFrame) Capturar(true);
+            if (teclado.escapeKey.wasPressedThisFrame)
+            {
+                // La primera vez suelta el mouse; la segunda cierra el juego
+                if (salirPendiente) Salir();
+                else { salirPendiente = true; Capturar(false); }
+            }
+            else if (raton.leftButton.wasPressedThisFrame) { salirPendiente = false; Capturar(true); }
 
             if (Cursor.lockState == CursorLockMode.Locked)
             {
@@ -127,6 +133,15 @@ namespace Proyecto.Personajes.Jugador
             return null;
         }
 
+        static void Salir()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
         // Punto de mira y texto de ayuda
         void OnGUI()
         {
@@ -145,7 +160,8 @@ namespace Proyecto.Personajes.Jugador
             GUI.DrawTexture(vertical, Texture2D.whiteTexture);
             GUI.color = antes;
 
-            string ayuda = mirando != null ? mirando.Indicacion
+            string ayuda = salirPendiente ? "Pulsa Esc otra vez para salir del juego (clic para seguir)"
+                : mirando != null ? mirando.Indicacion
                 : balcon != null ? "Espacio: saltar a planta baja (te lastimarás)" : null;
             if (ayuda != null) GUI.Box(new Rect(x - 230f, y + 30f, 460f, 26f), ayuda);
         }

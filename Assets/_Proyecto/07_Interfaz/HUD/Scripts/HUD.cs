@@ -35,7 +35,7 @@ namespace Proyecto.Interfaz
             barra = Panel(fondo.rectTransform, "Vida", Vector2.zero, Vector2.one, new Color(0.2f, 0.8f, 0.3f));
             quemado = Panel(fondo.rectTransform, "Quemado", Vector2.one, Vector2.one, new Color(0.42f, 0.16f, 0.05f));
             Texto(raiz, "Controles", new Vector2(0.28f, 0.01f), new Vector2(0.99f, 0.05f), 18, TextAlignmentOptions.BottomRight)
-                .text = "WASD moverse · Shift correr · C agacharse · Espacio saltar · E interactuar · Clic: extintor / puerta · Esc soltar mouse";
+                .text = "WASD moverse · Shift correr · C agacharse · Espacio saltar · E interactuar · Clic: extintor / puerta · Esc soltar mouse · Esc x2 salir";
             tiempo = Texto(raiz, "Tiempo", new Vector2(0.35f, 0.9f), new Vector2(0.65f, 0.98f), 40, TextAlignmentOptions.Top);
             misiones = Texto(raiz, "Misiones", new Vector2(0.015f, 0.6f), new Vector2(0.4f, 0.98f), 24, TextAlignmentOptions.TopLeft);
             mensaje = Texto(raiz, "Mensaje", new Vector2(0.15f, 0.76f), new Vector2(0.85f, 0.88f), 30, TextAlignmentOptions.Center);
