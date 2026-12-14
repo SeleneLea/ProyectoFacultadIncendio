@@ -3,6 +3,10 @@
 Videojuego en primera persona (Unity 6000.4.9f1, URP): suena la alarma en el módulo 236 y hay que rescatar
 a las personas heridas y llegar al punto de encuentro.
 
+
+Video de muestra - partida corta completa: https://drive.google.com/file/d/1IIHT_ZtJscVDMjEptSNPgP3MkX24xqNA/view?usp=drive_link 
+
+
 ## Cómo jugar
 
 - **Desde el editor:** abrir `Assets/_Proyecto/00_Raiz/Escenas/Raiz.unity` y presionar Play.
