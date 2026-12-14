@@ -80,8 +80,8 @@ namespace Proyecto.Compartido.EditorTools
 
                 // Zonas de salto: todo el largo de las tres barandas de la terraza del piso 1
                 Salto(go.transform, new Vector3(-37.95f, 4.8f, 0f), new Vector3(0.14f, 2.2f, 12.8f), Vector3.left, 270f);
-                Salto(go.transform, new Vector3(-32.25f, 4.8f, -7.94f), new Vector3(4.5f, 2.2f, 0.14f), Vector3.back, 180f);
-                Salto(go.transform, new Vector3(-32.25f, 4.8f, 7.94f), new Vector3(4.5f, 2.2f, 0.14f), Vector3.forward, 0f);
+                Salto(go.transform, new Vector3(-33f, 4.8f, -7.94f), new Vector3(3f, 2.2f, 0.14f), Vector3.back, 180f);
+                Salto(go.transform, new Vector3(-33f, 4.8f, 7.94f), new Vector3(3f, 2.2f, 0.14f), Vector3.forward, 0f);
             });
             Escena("06_Misiones/Escenas/Misiones", "Misiones", go => { go.AddComponent<Proyecto.Misiones.GestorMisiones>(); go.AddComponent<Proyecto.Misiones.LlamadaBomberos>(); });
             Escena("07_Interfaz/Escenas/Interfaz", "Interfaz", go =>
