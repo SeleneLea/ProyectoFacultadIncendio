@@ -192,11 +192,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Proyecto.Incendio.GestorExtintores
   posiciones:
-  - {x: -3.5, y: 7.2, z: 1.28}
-  - {x: -9, y: 3.6, z: -1.28}
-  - {x: -28.8, y: 0, z: 1.58}
-  - {x: -9, y: 10.8, z: 1.28}
-  - {x: -9, y: 14.4, z: 1.28}
+  - {x: -28.8, y: 0.3, z: 1.58}
+  - {x: -18.2, y: 3.6, z: -1.28}
+  - {x: -18.2, y: 7.2, z: -1.28}
+  - {x: -18.2, y: 10.8, z: -1.28}
+  - {x: -18.2, y: 14.4, z: -1.28}
   rojo: {fileID: 2100000, guid: c9fad8b0894899b408f5ce6e144ae8cc, type: 2}
   negro: {fileID: 2100000, guid: 3aff7d6e631a0b1489b0e27a3f1f7ef4, type: 2}
   chorro: {fileID: 2100000, guid: 307a21c27e928c848910d8dd5ef476f0, type: 2}

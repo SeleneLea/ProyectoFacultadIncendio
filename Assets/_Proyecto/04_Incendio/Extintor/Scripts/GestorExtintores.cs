@@ -9,11 +9,11 @@ namespace Proyecto.Incendio
         // x, altura del piso y z: el extintor queda pegado a la pared (pasillo: z = ±1.28)
         [SerializeField] Vector3[] posiciones =
         {
-            new Vector3(-3.5f, 7.2f, 1.28f),     // piso 2, junto al primer fuego
-            new Vector3(-9f, 3.6f, -1.28f),      // piso 1
-            new Vector3(-28.8f, 0f, 1.58f),      // hall planta baja (pared de la sala de docentes)
-            new Vector3(-9f, 10.8f, 1.28f),      // piso 3
-            new Vector3(-9f, 14.4f, 1.28f),      // piso 4
+            new Vector3(-28.8f, 0.3f, 1.58f),     // hall planta baja (un poco más arriba)
+            new Vector3(-18.2f, 3.6f, -1.28f),    // piso 1, al principio del pasillo
+            new Vector3(-18.2f, 7.2f, -1.28f),    // piso 2
+            new Vector3(-18.2f, 10.8f, -1.28f),   // piso 3
+            new Vector3(-18.2f, 14.4f, -1.28f),   // piso 4
         };
         public Material rojo, negro, chorro;
 
