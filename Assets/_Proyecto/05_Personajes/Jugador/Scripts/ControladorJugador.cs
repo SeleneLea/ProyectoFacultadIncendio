@@ -118,9 +118,24 @@ namespace Proyecto.Personajes.Jugador
         void OnGUI()
         {
             float x = Screen.width / 2f, y = Screen.height / 2f;
-            GUI.Box(new Rect(x - 3f, y - 3f, 6f, 6f), GUIContent.none);
+            // Cruz blanca pequeña, con un borde oscuro para que se vea sobre paredes claras
+            float k = Mathf.Max(1f, Screen.height / 720f);
+            float largo = 14f * k, grueso = 2f * k;
+            var horizontal = new Rect(x - largo / 2f, y - grueso / 2f, largo, grueso);
+            var vertical = new Rect(x - grueso / 2f, y - largo / 2f, grueso, largo);
+            var antes = GUI.color;
+            GUI.color = new Color(0f, 0f, 0f, 0.6f);
+            GUI.DrawTexture(Borde(horizontal), Texture2D.whiteTexture);
+            GUI.DrawTexture(Borde(vertical), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+            GUI.DrawTexture(horizontal, Texture2D.whiteTexture);
+            GUI.DrawTexture(vertical, Texture2D.whiteTexture);
+            GUI.color = antes;
+
             if (mirando != null) GUI.Box(new Rect(x - 230f, y + 30f, 460f, 26f), mirando.Indicacion);
         }
+
+        static Rect Borde(Rect r) => new Rect(r.x - 1f, r.y - 1f, r.width + 2f, r.height + 2f);
 
         static float Eje(bool positivo, bool negativo) => (positivo ? 1f : 0f) - (negativo ? 1f : 0f);
 
