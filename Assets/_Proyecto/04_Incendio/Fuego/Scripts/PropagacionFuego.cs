@@ -28,12 +28,12 @@ namespace Proyecto.Incendio
         [SerializeField] float crecimiento = 0.015f;     // tamaño por segundo (un foco pequeño tarda ~65 s en ser grande)
         [SerializeField] Foco[] focos =
         {
-            new Foco { segundos = 0f,   posicion = new Vector3(9.2f, 14.4f, -5f),  grande = true, puerta = "Puerta_236-44", aulaX = 9.15f },   // Laboratorio 236-44 (origen)
+            new Foco { segundos = 0f,   posicion = new Vector3(7.8f, 14.4f, -5f),  grande = true, puerta = "Puerta_236-45", aulaX = 7.8f },    // Laboratorio 236-45 (origen)
             new Foco { segundos = 0f,   posicion = new Vector3(-6f, 7.2f, 0.9f) },                    // pasillo piso 2
-            new Foco { segundos = 0f,   posicion = new Vector3(0.5f, 7.2f, 5f),     puerta = "Puerta_236-28", aulaX = 0.85f },    // Aula 236-28
-            new Foco { segundos = 10f,  posicion = new Vector3(0.5f, 3.6f, -5.5f),  puerta = "Puerta_236-13", aulaX = 0.85f },    // Aula 236-13
-            new Foco { segundos = 15f,  posicion = new Vector3(-8f, 10.8f, -5f),    puerta = "Puerta_236-32", aulaX = -7.45f },   // Aula 236-32
-            new Foco { segundos = 40f,  posicion = new Vector3(9.5f, 10.8f, 5f),    puerta = "Puerta_236-39", aulaX = 9.15f },    // Aula 236-39
+            new Foco { segundos = 0f,   posicion = new Vector3(-3.3f, 7.2f, 5f),    puerta = "Puerta_236-24", aulaX = -3.3f },    // Aula 236-24
+            new Foco { segundos = 10f,  posicion = new Vector3(-3.3f, 3.6f, -5.5f), puerta = "Puerta_236-13", aulaX = -3.3f },    // Aula 236-13
+            new Foco { segundos = 15f,  posicion = new Vector3(-3.3f, 10.8f, -5f),  puerta = "Puerta_236-33", aulaX = -3.3f },    // Aula 236-33
+            new Foco { segundos = 40f,  posicion = new Vector3(7.8f, 10.8f, 5f),    puerta = "Puerta_236-36", aulaX = 7.8f },     // Aula 236-36
             new Foco { segundos = 20f,  posicion = new Vector3(-13f, 3.6f, -0.9f) },                  // pasillo piso 1
             new Foco { segundos = 35f,  posicion = new Vector3(-24f, 0f, 1.5f) },                     // hall planta baja
             new Foco { segundos = 50f,  posicion = new Vector3(21f, 10.8f, 0f),    grande = true },   // fondo pasillo piso 3

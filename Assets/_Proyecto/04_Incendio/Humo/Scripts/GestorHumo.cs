@@ -38,7 +38,7 @@ namespace Proyecto.Incendio
         public void LlenarAula(int piso, float x, float lado, Fuego fuego, Puerta puerta)
         {
             Pasillo(piso);
-            var ps = Nube("Humo_Aula_P" + piso + "_" + x, new Vector3(x, piso * 3.6f + 2.2f, lado * 4.7f), new Vector3(7f, 0.8f, 5f));
+            var ps = Nube("Humo_Aula_P" + piso + "_" + x, new Vector3(x, piso * 3.6f + 2.2f, lado * 4.7f), new Vector3(9.5f, 0.8f, 5f));
             aulas.Add(new Aula { piso = piso, x = x, lado = lado, fuego = fuego, puerta = puerta, ps = ps });
         }
 
@@ -87,7 +87,7 @@ namespace Proyecto.Incendio
                     a.avisada = true;
                     Simulacro.Mensaje("Puerta cerrada: el humo de esa aula ya no pasa al pasillo.");
                 }
-                if (EnPiso(p, a.piso) && Mathf.Abs(p.x - a.x) < 4f && p.z * a.lado > 1.6f && Mathf.Abs(p.z) < 7.8f)
+                if (EnPiso(p, a.piso) && Mathf.Abs(p.x - a.x) < 5.4f && p.z * a.lado > 1.6f && Mathf.Abs(p.z) < 7.8f)
                     DensidadEnJugador = Mathf.Max(DensidadEnJugador, a.densidad);
             }
 

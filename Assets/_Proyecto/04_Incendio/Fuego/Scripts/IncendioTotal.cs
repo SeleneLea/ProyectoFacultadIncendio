@@ -16,7 +16,7 @@ namespace Proyecto.Incendio
         [SerializeField] float segundosTotal = 328f;     // un poco antes de que termine el simulacro
         [SerializeField] float aceleracion = 6f;         // cuánto más rápido crece al final que al principio
         [SerializeField] float pasoX = 7f;               // separación entre focos
-        [SerializeField] Vector3 origen = new Vector3(9.2f, 14.4f, -5f);
+        [SerializeField] Vector3 origen = new Vector3(7.8f, 14.4f, -5f);
         [SerializeField] float fachadaZ = 8.3f;          // llamas visibles desde fuera
         [SerializeField] float alturaAzotea = 18.4f;
         public Material fuego, humo;

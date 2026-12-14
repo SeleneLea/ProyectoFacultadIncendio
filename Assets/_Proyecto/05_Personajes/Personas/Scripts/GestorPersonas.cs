@@ -22,9 +22,9 @@ namespace Proyecto.Personajes
         [Header("[REQ 3] Personas atrapadas o heridas (posición en el mundo)")]
         [SerializeField] Vector3[] heridas =
         {
-            new Vector3(-7.5f, 3.6f, 3.2f),     // Aula 236-17 (piso 1)
+            new Vector3(-7.5f, 3.6f, 3.2f),     // Aula 236-14 (piso 1)
             new Vector3(0.8f, 7.2f, -3.2f),     // Aula 236-23 (piso 2)
-            new Vector3(-2.4f, 14.4f, 5f),      // Laboratorio 236-48 (piso 4)
+            new Vector3(-2.4f, 14.4f, 5f),      // Laboratorio 236-44 (piso 4)
         };
 
         [System.Serializable]
@@ -64,9 +64,8 @@ namespace Proyecto.Personajes
         public readonly List<Persona> Todas = new List<Persona>();
         public readonly List<Persona> Heridas = new List<Persona>();
 
-        // Puertas de las aulas: lado z<0 y lado z>0
-        static readonly float[] PUERTAS_OESTE = { -13.1f, -4.7f, 3.6f, 11.9f, 22.6f };
-        static readonly float[] PUERTAS_ESTE = { -18.6f, -10.3f, -1.9f, 6.4f, 14.7f };
+        // Puertas de las aulas (van en pares); a ambos lados del pasillo quedan a la misma altura
+        static readonly float[] PUERTAS = { -10.1f, -7.5f, 12f, 14.6f };
         static readonly Vector3[] PUNTOS_PB =
         {
             new Vector3(-28f, 0f, 0f), new Vector3(-33.3f, 0f, 3f), new Vector3(-1.2f, 0f, 1f),
@@ -121,12 +120,12 @@ namespace Proyecto.Personajes
             var crudos = new List<Vector3>();
             if (piso == 0) crudos.AddRange(PUNTOS_PB);
             else
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < PUERTAS.Length; i++)
                 {
                     float y = piso * 3.6f;
-                    crudos.Add(new Vector3(PUERTAS_OESTE[i], y, -4f));    // dentro del aula
-                    crudos.Add(new Vector3(PUERTAS_ESTE[i], y, 4f));
-                    crudos.Add(new Vector3(PUERTAS_ESTE[i], y, 0f));      // pasillo
+                    crudos.Add(new Vector3(PUERTAS[i], y, -4f));    // dentro del aula
+                    crudos.Add(new Vector3(PUERTAS[i], y, 4f));
+                    crudos.Add(new Vector3(PUERTAS[i], y, 0f));      // pasillo
                 }
             var buenos = new List<Vector3>();
             foreach (var c in crudos)

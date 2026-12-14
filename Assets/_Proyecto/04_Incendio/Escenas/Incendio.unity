@@ -238,35 +238,35 @@ MonoBehaviour:
   crecimiento: 0.015
   focos:
   - segundos: 0
-    posicion: {x: 9.2, y: 14.4, z: -5}
+    posicion: {x: 7.8, y: 14.4, z: -5}
     grande: 1
-    puerta: Puerta_236-44
-    aulaX: 9.15
+    puerta: Puerta_236-45
+    aulaX: 7.8
   - segundos: 0
     posicion: {x: -6, y: 7.2, z: 0.9}
     grande: 0
     puerta: 
     aulaX: 0
   - segundos: 0
-    posicion: {x: 0.5, y: 7.2, z: 5}
+    posicion: {x: -3.3, y: 7.2, z: 5}
     grande: 0
-    puerta: Puerta_236-28
-    aulaX: 0.85
+    puerta: Puerta_236-24
+    aulaX: -3.3
   - segundos: 10
-    posicion: {x: 0.5, y: 3.6, z: -5.5}
+    posicion: {x: -3.3, y: 3.6, z: -5.5}
     grande: 0
     puerta: Puerta_236-13
-    aulaX: 0.85
+    aulaX: -3.3
   - segundos: 15
-    posicion: {x: -8, y: 10.8, z: -5}
+    posicion: {x: -3.3, y: 10.8, z: -5}
     grande: 0
-    puerta: Puerta_236-32
-    aulaX: -7.45
+    puerta: Puerta_236-33
+    aulaX: -3.3
   - segundos: 40
-    posicion: {x: 9.5, y: 10.8, z: 5}
+    posicion: {x: 7.8, y: 10.8, z: 5}
     grande: 0
-    puerta: Puerta_236-39
-    aulaX: 9.15
+    puerta: Puerta_236-36
+    aulaX: 7.8
   - segundos: 20
     posicion: {x: -13, y: 3.6, z: -0.9}
     grande: 0
@@ -330,7 +330,7 @@ MonoBehaviour:
   segundosTotal: 328
   aceleracion: 6
   pasoX: 7
-  origen: {x: 9.2, y: 14.4, z: -5}
+  origen: {x: 7.8, y: 14.4, z: -5}
   fachadaZ: 8.3
   alturaAzotea: 18.4
   fuego: {fileID: 2100000, guid: 6831b8a2de2cb0943bb94285efb9da1f, type: 2}
