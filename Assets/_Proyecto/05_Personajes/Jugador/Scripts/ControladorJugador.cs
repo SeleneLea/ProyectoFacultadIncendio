@@ -6,7 +6,8 @@ namespace Proyecto.Personajes.Jugador
 {
     /// <summary>
     /// Jugador en primera persona. WASD o flechas para caminar, mouse para mirar, Shift para correr,
-    /// C o Ctrl para agacharse, E para usar botones, Esc para soltar el mouse y clic para volver a capturarlo.
+    /// C o Ctrl para agacharse, Espacio para saltar (junto a una baranda del balcón, salta a planta baja),
+    /// E para usar botones, Esc para soltar el mouse y clic para volver a capturarlo.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class ControladorJugador : MonoBehaviour
@@ -18,6 +19,7 @@ namespace Proyecto.Personajes.Jugador
         [SerializeField] float sensibilidad = 0.1f;
         [SerializeField] float altura = 1.7f;
         [SerializeField] float alturaAgachado = 1.0f;
+        [SerializeField] float alturaSalto = 0.4f;       // salto normal: no alcanza para pasar una baranda
 
         [SerializeField] float alcance = 2.2f;
         [SerializeField] float alcancePersonas = 3.2f;
@@ -29,6 +31,7 @@ namespace Proyecto.Personajes.Jugador
         IInteractuable mirando;
         float inclinacion, caida;
         Vector3 inicio;
+        SaltoBalcon balcon;           // baranda al alcance, si hay
 
         void Awake()
         {
@@ -85,8 +88,18 @@ namespace Proyecto.Personajes.Jugador
             float velocidad = agachado ? velocidadAgachado : teclado.leftShiftKey.isPressed ? velocidadCorrer : velocidadCaminar;
             Vector3 mover = Vector3.ClampMagnitude(transform.right * x + transform.forward * z, 1f) * velocidad;
 
-            caida = control.isGrounded ? -2f : caida - 9.81f * Time.deltaTime;
-            control.Move((mover + Vector3.up * caida) * Time.deltaTime);
+            caida = control.isGrounded && caida <= 0f ? -2f : caida - 9.81f * Time.deltaTime;
+
+            // Espacio: junto al balcón se salta a planta baja sin necesidad de apuntar; en el resto, un salto normal
+            balcon = SaltoBalcon.AlAlcance(transform.position);
+            if (teclado.spaceKey.wasPressedThisFrame)
+            {
+                if (balcon != null) { balcon.Saltar(this); caida = 0f; }
+                else if (control.isGrounded && !agachado) caida = Mathf.Sqrt(2f * 9.81f * alturaSalto);
+            }
+
+            var choques = control.Move((mover + Vector3.up * caida) * Time.deltaTime);
+            if ((choques & CollisionFlags.Above) != 0 && caida > 0f) caida = 0f;     // golpe en la cabeza
 
             // Si por algún error se cae fuera del escenario, vuelve al inicio
             if (transform.position.y < -10f)
@@ -114,7 +127,7 @@ namespace Proyecto.Personajes.Jugador
             return null;
         }
 
-        // Punto de mira y texto de ayuda, mientras no exista el HUD del módulo de interfaz
+        // Punto de mira y texto de ayuda
         void OnGUI()
         {
             float x = Screen.width / 2f, y = Screen.height / 2f;
@@ -132,7 +145,9 @@ namespace Proyecto.Personajes.Jugador
             GUI.DrawTexture(vertical, Texture2D.whiteTexture);
             GUI.color = antes;
 
-            if (mirando != null) GUI.Box(new Rect(x - 230f, y + 30f, 460f, 26f), mirando.Indicacion);
+            string ayuda = mirando != null ? mirando.Indicacion
+                : balcon != null ? "Espacio: saltar a planta baja (te lastimarás)" : null;
+            if (ayuda != null) GUI.Box(new Rect(x - 230f, y + 30f, 460f, 26f), ayuda);
         }
 
         static Rect Borde(Rect r) => new Rect(r.x - 1f, r.y - 1f, r.width + 2f, r.height + 2f);

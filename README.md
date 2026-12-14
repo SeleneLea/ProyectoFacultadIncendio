@@ -14,7 +14,8 @@ a las personas heridas y llegar al punto de encuentro.
 | Mouse | Mirar |
 | Shift | Correr |
 | C / Ctrl | Agacharse (menos daño por humo) |
-| E | Interactuar (alarma, herido, extintor, puerta, saltar, ascensor) |
+| Espacio | Saltar (junto a la baranda del balcón, salta a planta baja) |
+| E | Interactuar (alarma, herido, extintor, puerta, ascensor) |
 | Clic izquierdo | Cerrar / abrir la puerta apuntada; mantener para usar el extintor |
 | F | Terminar el simulacro en el punto de encuentro aunque falten heridos |
 | R | Reiniciar (en la pantalla de resultados) |
