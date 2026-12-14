@@ -73,7 +73,7 @@ namespace Proyecto.Compartido.EditorTools
                 // Jugador: empieza en el pasillo del piso 2, mirando hacia la escalera
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(R + "/05_Personajes/Jugador/Prefabs/Jugador.prefab");
                 var j = (GameObject)PrefabUtility.InstantiatePrefab(prefab, go.scene);
-                j.transform.SetPositionAndRotation(new Vector3(4f, 7.25f, 0f), Quaternion.Euler(0f, 270f, 0f));
+                j.transform.SetPositionAndRotation(new Vector3(-2.75f, 14.45f, 5.2f), Quaternion.Euler(0f, 90f, 0f));
                 j.tag = "Untagged";
                 j.GetComponentInChildren<Camera>().tag = "MainCamera";
                 j.AddComponent<SaludJugador>();
