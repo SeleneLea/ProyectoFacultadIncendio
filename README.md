@@ -108,10 +108,3 @@ Todas las rutas son relativas a `Assets/_Proyecto/`. En el código, buscar la et
 | 4.4 Material Shader Graph | `03_Emergencia/Senalizacion/Shaders/SenalSalida.shadergraph` y `Materiales/SenalSalida.mat` |
 | 4.4 Estados normal / emergencia / bloqueada | `03_Emergencia/Senalizacion/Scripts/Senalizacion.cs` → `Pintar()`, `Estado()` |
 | 4.4 Corte de luces y luces de emergencia | `03_Emergencia/Iluminacion/Scripts/IluminacionEmergencia.cs` → `Cortar()` |
-
-## Cómo modificar
-
-- Cantidades, posiciones y tiempos están como campos al inicio de cada script y se ven en el Inspector
-  del objeto correspondiente en la escena del módulo. **El valor del Inspector manda sobre el del código.**
-- El menú **Proyecto → Simulacro → Montar escenas** vuelve a crear las escenas de los módulos con los valores
-  del código (se pierden los cambios hechos en el Inspector). No toca la escena Edificio.
